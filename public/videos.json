@@ -5,9 +5,59 @@
     "handle": "@forumwebtn",
     "url": "https://www.youtube.com/@forumwebtn"
   },
-  "fetchedAt": "2026-12-05T19:02:42.660Z",
-  "videoCount": 5,
+  "fetchedAt": "2026-12-05T23:36:30.001Z",
+  "videoCount": 10,
   "videos": [
+    {
+      "id": "93cydUX0ul8",
+      "title": "لقد تم دفع الفاتورة قبل 30 سنة",
+      "description": "",
+      "publishedAt": "2026-12-05T23:34:35Z",
+      "thumbnail": "https://i.ytimg.com/vi/93cydUX0ul8/maxresdefault.jpg",
+      "duration": "PT1M",
+      "viewCount": 0,
+      "url": "https://www.youtube.com/watch?v=93cydUX0ul8"
+    },
+    {
+      "id": "-n1J7a5sqOE",
+      "title": "لن تجد مِن يتقبلك في كل حالاتك و بكامل عيوبك سوى أمّك",
+      "description": "",
+      "publishedAt": "2026-12-05T23:25:31Z",
+      "thumbnail": "https://i.ytimg.com/vi/-n1J7a5sqOE/maxresdefault.jpg",
+      "duration": "PT15S",
+      "viewCount": 0,
+      "url": "https://www.youtube.com/watch?v=-n1J7a5sqOE"
+    },
+    {
+      "id": "UTHmFI_PXsw",
+      "title": "#أبي_الله_يرحمك #أبي #دعاء",
+      "description": "",
+      "publishedAt": "2026-12-05T23:23:32Z",
+      "thumbnail": "https://i.ytimg.com/vi/UTHmFI_PXsw/maxresdefault.jpg",
+      "duration": "PT12S",
+      "viewCount": 0,
+      "url": "https://www.youtube.com/watch?v=UTHmFI_PXsw"
+    },
+    {
+      "id": "anW0gMFxauo",
+      "title": "Only Mom Can Understand this language #humanity #respect",
+      "description": "",
+      "publishedAt": "2026-12-05T23:19:55Z",
+      "thumbnail": "https://i.ytimg.com/vi/anW0gMFxauo/maxresdefault.jpg",
+      "duration": "PT18S",
+      "viewCount": 0,
+      "url": "https://www.youtube.com/watch?v=anW0gMFxauo"
+    },
+    {
+      "id": "uV9OfosFz5U",
+      "title": "وَأَقِيمُواْ ٱلصَّلَوٰةَ وَءَاتُواْ ٱلزَّكَوٰةَ وَٱرۡكَعُواْ مَعَ ٱلرَّٰكِعِينَ",
+      "description": "",
+      "publishedAt": "2026-12-05T23:18:35Z",
+      "thumbnail": "https://i.ytimg.com/vi/uV9OfosFz5U/maxresdefault.jpg",
+      "duration": "PT11S",
+      "viewCount": 0,
+      "url": "https://www.youtube.com/watch?v=uV9OfosFz5U"
+    },
     {
       "id": "nkGGUA02cXY",
       "title": "#القران_راحة_نفسية #quran #القران #راحة_نفسية",
@@ -15,7 +65,7 @@
       "publishedAt": "2026-12-05T17:18:04Z",
       "thumbnail": "https://i.ytimg.com/vi/nkGGUA02cXY/maxresdefault.jpg",
       "duration": "PT27S",
-      "viewCount": 0,
+      "viewCount": 2,
       "url": "https://www.youtube.com/watch?v=nkGGUA02cXY"
     },
     {
@@ -55,7 +105,7 @@
       "publishedAt": "2026-03-20T01:06:32Z",
       "thumbnail": "https://i.ytimg.com/vi/H1mc1HCvwr4/maxresdefault.jpg",
       "duration": "PT59S",
-      "viewCount": 9,
+      "viewCount": 10,
       "url": "https://www.youtube.com/watch?v=H1mc1HCvwr4"
     }
   ]
