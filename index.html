@@ -1,53 +1,79 @@
+```html
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#1264d8">
-  <title>WEBTN Videos</title>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800&display=swap');
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="شاهد فيديوهات منتديات ويب تونس WEBTN">
+  <title>WEBTN Videos | فيديوهات ويب تونس</title>
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
     :root {
-      --blue: #1769e0;
-      --dark: #10213a;
-      --muted: #718096;
-      --bg: #f3f6fb;
-      --white: #fff;
+      --bg: #080d18;
+      --panel: #111a2a;
+      --blue: #2582ff;
+      --text: #f5f7fb;
+      --muted: #9aa8bb;
+      --border: rgba(255,255,255,.09);
+      --header-height: 68px;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--bg);
+      scroll-behavior: smooth;
+    }
 
     body {
       margin: 0;
-      background: var(--bg);
-      color: var(--dark);
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 50% 0%, #142b4b 0, transparent 48%),
+        var(--bg);
       font-family: 'Tajawal', sans-serif;
+      min-height: 100vh;
+      overflow: hidden;
     }
 
-    button, input { font: inherit; }
+    button, input {
+      font: inherit;
+    }
+
+    button {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Header */
 
     .topbar {
-      background: #102744;
-      color: white;
-      padding: 17px 22px;
-    }
-
-    .topbar-inner {
-      max-width: 1180px;
-      margin: auto;
+      height: var(--header-height);
+      padding: 0 26px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 15px;
+      gap: 18px;
+      background: rgba(8,13,24,.92);
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      z-index: 10;
+      backdrop-filter: blur(16px);
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 11px;
-      font-size: 23px;
-      font-weight: 800;
+      gap: 12px;
+      text-decoration: none;
+      color: white;
+      min-width: 0;
     }
 
     .brand-icon {
@@ -55,340 +81,608 @@
       height: 39px;
       display: grid;
       place-items: center;
-      background: var(--blue);
+      background: linear-gradient(145deg,#3695ff,#1260d5);
       border-radius: 12px;
+      box-shadow: 0 5px 20px #1675ed40;
+      font-size: 17px;
     }
 
-    .channel-link {
-      color: white;
-      text-decoration: none;
-      background: #ffffff18;
-      padding: 9px 15px;
-      border-radius: 9px;
-      font-size: 14px;
-    }
-
-    main {
-      max-width: 1180px;
-      margin: auto;
-      padding: 28px 20px 50px;
-    }
-
-    .intro {
-      margin-bottom: 24px;
-    }
-
-    .intro h1 {
-      font-size: 29px;
-      margin: 0 0 7px;
+    .brand-name {
+      font-size: 21px;
       font-weight: 800;
+      white-space: nowrap;
     }
 
-    .intro p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 16px;
+    .brand-name span {
+      color: #58a3ff;
     }
 
-    .toolbar {
+    .header-actions {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 22px;
-      flex-wrap: wrap;
+      gap: 10px;
     }
 
-    .count {
-      color: var(--muted);
-      font-size: 15px;
-    }
-
-    .search {
-      width: min(100%, 310px);
-      padding: 11px 15px;
-      border: 1px solid #dce4ef;
-      background: white;
+    .search-box {
+      width: 230px;
+      height: 39px;
+      padding: 0 13px;
+      color: white;
+      background: #ffffff0b;
+      border: 1px solid var(--border);
       border-radius: 10px;
       outline: none;
     }
 
-    .search:focus {
+    .search-box::placeholder {
+      color: #8997aa;
+    }
+
+    .search-box:focus {
       border-color: var(--blue);
     }
 
-    .videos {
+    .channel-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: white;
+      text-decoration: none;
+      background: #e62117;
+      padding: 9px 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: .2s;
+      white-space: nowrap;
+    }
+
+    .channel-button:hover {
+      background: #c91d15;
+    }
+
+    /* Main layout */
+
+    .page {
+      height: calc(100svh - var(--header-height));
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 22px;
+      grid-template-columns: minmax(0,1fr) 340px;
+      direction: ltr;
     }
 
-    .video-card {
-      background: white;
-      border-radius: 15px;
-      overflow: hidden;
-      border: 1px solid #e8edf5;
-      transition: box-shadow .2s ease;
-    }
-
-    .video-card:hover {
-      box-shadow: 0 8px 25px #183b6814;
-    }
-
-    .thumbnail {
-      display: block;
-      position: relative;
-      aspect-ratio: 16 / 9;
-      background: #dce5f1;
-      overflow: hidden;
-      cursor: pointer;
-    }
-
-    .thumbnail img {
-      width: 100%;
+    .feed-area {
+      min-width: 0;
       height: 100%;
-      object-fit: cover;
-      display: block;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scroll-snap-type: y mandatory;
+      overscroll-behavior-y: contain;
+      scrollbar-width: thin;
+      scrollbar-color: #34445c transparent;
+      padding: 16px 12px;
     }
 
-    .play {
+    .feed-area::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .feed-area::-webkit-scrollbar-thumb {
+      background: #34445c;
+      border-radius: 10px;
+    }
+
+    .feed {
+      direction: rtl;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    /* Reels card */
+
+    .reel {
+      width: 100%;
+      min-height: calc(100svh - var(--header-height) - 32px);
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      direction: ltr;
+    }
+
+    .reel-stage {
+      position: relative;
+      width: min(100%, 430px);
+      height: min( calc(100svh - 108px), 790px);
+      aspect-ratio: 9 / 16;
+      border-radius: 19px;
+      overflow: hidden;
+      background: #000;
+      border: 1px solid #ffffff18;
+      box-shadow: 0 15px 50px #0008;
+      flex-shrink: 0;
+      isolation: isolate;
+    }
+
+    .reel-poster {
       position: absolute;
       inset: 0;
-      margin: auto;
-      width: 52px;
-      height: 52px;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #05080e;
+      z-index: 1;
+    }
+
+    .reel-player {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      z-index: 2;
+      background: #000;
+    }
+
+    .reel-gradient {
+      position: absolute;
+      inset: 35% 0 0;
+      z-index: 3;
+      pointer-events: none;
+      background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(0,0,0,.15) 38%,
+        rgba(0,0,0,.88) 100%
+      );
+    }
+
+    .reel-play {
+      position: absolute;
+      z-index: 4;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%,-50%);
+      width: 68px;
+      height: 68px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: white;
+      background: #2582ff;
+      border: 1px solid #ffffff70;
+      box-shadow: 0 6px 30px #0008;
+      font-size: 25px;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .reel-play:hover {
+      transform: translate(-50%,-50%) scale(1.08);
+      background: #1269dd;
+    }
+
+    .reel.is-playing .reel-play {
+      display: none;
+    }
+
+    .reel-caption {
+      position: absolute;
+      z-index: 4;
+      right: 19px;
+      left: 19px;
+      bottom: 20px;
+      pointer-events: none;
+    }
+
+    .reel-channel {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 11px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .channel-avatar {
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       display: grid;
       place-items: center;
-      background: #1769e0e8;
-      color: white;
-      font-size: 21px;
-      padding-right: 3px;
+      background: linear-gradient(135deg,#3695ff,#1459c2);
+      border: 1px solid #ffffff70;
     }
 
-    .video-info { padding: 15px; }
-
-    .video-title {
+    .reel-title {
       font-size: 17px;
       line-height: 1.55;
-      font-weight: 700;
+      font-weight: 800;
       margin: 0 0 9px;
       display: -webkit-box;
-      -webkit-line-clamp: 2;
+      -webkit-line-clamp: 3;
       -webkit-box-orient: vertical;
       overflow: hidden;
-      min-height: 52px;
+      text-shadow: 0 2px 8px #000;
     }
 
-    .video-meta {
+    .reel-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #d2d9e5;
+      font-size: 12px;
+    }
+
+    .reel-youtube {
+      color: white;
+      text-decoration: none;
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff20;
+      padding: 7px 11px;
+      border-radius: 7px;
+      margin-top: 12px;
+      font-size: 12px;
+    }
+
+    .reel-youtube:hover {
+      background: #ffffff35;
+    }
+
+    /* Side information */
+
+    .sidebar {
+      direction: rtl;
+      background: rgba(13,22,37,.7);
+      border-left: 1px solid var(--border);
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .side-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 35px;
+    }
+
+    .side-logo-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(145deg,#3695ff,#1260d5);
+      font-size: 21px;
+    }
+
+    .side-logo h1 {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 800;
+    }
+
+    .side-logo p {
+      margin: 3px 0 0;
+      font-size: 12px;
       color: var(--muted);
+    }
+
+    .side-title {
       font-size: 13px;
+      font-weight: 800;
+      color: #7faeea;
+      margin-bottom: 12px;
+    }
+
+    .side-description {
+      font-size: 14px;
+      color: #aab7c9;
+      line-height: 2;
+      margin: 0 0 25px;
+    }
+
+    .side-stat {
       display: flex;
       justify-content: space-between;
-      gap: 8px;
-    }
-
-    .empty, .loading, .error {
-      grid-column: 1 / -1;
-      text-align: center;
-      background: white;
-      padding: 35px 15px;
-      border-radius: 14px;
-      color: var(--muted);
-    }
-
-    .player-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 1000;
-      background: #071426eF;
-      display: none;
       align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .player-overlay.open { display: flex; }
-
-    .player-box {
-      width: min(900px, 100%);
-      position: relative;
-      background: #000;
-      border-radius: 13px;
-      overflow: hidden;
-    }
-
-    .player-frame {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      display: block;
-      border: 0;
-    }
-
-    .close-player {
-      position: absolute;
-      left: 10px;
-      top: 10px;
-      z-index: 2;
-      width: 38px;
-      height: 38px;
-      border: 0;
-      border-radius: 50%;
-      background: #14243bdc;
-      color: white;
-      font-size: 23px;
-      cursor: pointer;
-    }
-
-    footer {
-      text-align: center;
-      padding: 20px;
-      color: var(--muted);
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
       font-size: 13px;
+      color: var(--muted);
     }
+
+    .side-stat strong {
+      color: white;
+      font-size: 16px;
+    }
+
+    .side-tip {
+      margin-top: 28px;
+      padding: 15px;
+      border: 1px solid #2582ff35;
+      background: #2582ff0c;
+      border-radius: 12px;
+      color: #b9d7ff;
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    .side-bottom {
+      margin-top: auto;
+      padding-top: 25px;
+      color: #73839a;
+      font-size: 12px;
+      line-height: 1.9;
+    }
+
+    .side-bottom a {
+      color: #63a5ff;
+      text-decoration: none;
+    }
+
+    /* Loading and errors */
+
+    .status {
+      direction: rtl;
+      width: 100%;
+      padding: 45px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border: 3px solid #ffffff20;
+      border-top-color: var(--blue);
+      border-radius: 50%;
+      margin: 0 auto 15px;
+      animation: spin .8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .empty-state {
+      direction: rtl;
+      width: 100%;
+      padding: 35px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    /* Mobile */
 
     @media (max-width: 850px) {
-      .videos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .page {
+        display: block;
+      }
+
+      .sidebar {
+        display: none;
+      }
+
+      .feed-area {
+        height: 100%;
+        padding: 10px 8px;
+      }
+
+      .feed {
+        gap: 10px;
+      }
+
+      .reel {
+        min-height: calc(100svh - var(--header-height) - 20px);
+      }
+
+      .reel-stage {
+        width: min(100%, 430px);
+        height: min(calc(100svh - 90px), 790px);
+      }
     }
 
     @media (max-width: 560px) {
-      .topbar { padding: 13px 15px; }
-      .brand { font-size: 20px; }
-      main { padding: 23px 13px 35px; }
-      .intro h1 { font-size: 25px; }
-      .videos { grid-template-columns: 1fr; gap: 15px; }
-      .toolbar { align-items: stretch; }
-      .search { width: 100%; }
-      .channel-link { font-size: 12px; padding: 8px 10px; }
+      :root {
+        --header-height: 58px;
+      }
+
+      .topbar {
+        padding: 0 12px;
+        gap: 8px;
+      }
+
+      .brand {
+        gap: 8px;
+      }
+
+      .brand-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+      }
+
+      .brand-name {
+        font-size: 18px;
+      }
+
+      .header-actions {
+        gap: 6px;
+      }
+
+      .search-box {
+        width: min(34vw, 145px);
+        height: 35px;
+        font-size: 12px;
+        padding: 0 9px;
+      }
+
+      .channel-button {
+        padding: 8px 9px;
+        font-size: 11px;
+      }
+
+      .page {
+        height: calc(100svh - var(--header-height));
+      }
+
+      .feed-area {
+        padding: 0;
+        scroll-snap-type: y mandatory;
+      }
+
+      .feed {
+        gap: 0;
+      }
+
+      .reel {
+        min-height: calc(100svh - var(--header-height));
+        padding: 0;
+      }
+
+      .reel-stage {
+        width: 100%;
+        height: calc(100svh - var(--header-height));
+        max-height: none;
+        border-radius: 0;
+        border: 0;
+        box-shadow: none;
+      }
+
+      .reel-caption {
+        right: 17px;
+        left: 17px;
+        bottom: 24px;
+      }
+
+      .reel-title {
+        font-size: 16px;
+      }
+
+      .reel-play {
+        width: 60px;
+        height: 60px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
     }
   </style>
 </head>
+
 <body>
 
   <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <span class="brand-icon">▶</span>
-        <span>WEBTN Videos</span>
-      </div>
-      <a class="channel-link" href="https://www.youtube.com/@forumwebtn"
-         target="_blank" rel="noopener">قناة يوتيوب</a>
+    <a class="brand" href="./" aria-label="WEBTN Videos">
+      <span class="brand-icon">▶</span>
+      <span class="brand-name">WEBTN <span>Videos</span></span>
+    </a>
+
+    <div class="header-actions">
+      <input
+        class="search-box"
+        id="search"
+        type="search"
+        placeholder="ابحث عن فيديو..."
+        aria-label="البحث عن فيديو"
+      >
+
+      <a
+        class="channel-button"
+        href="https://www.youtube.com/@forumwebtn"
+        target="_blank"
+        rel="noopener"
+      >
+        ▶ قناة يوتيوب
+      </a>
     </div>
   </header>
 
-  <main>
-    <section class="intro">
-      <h1>مكتبة فيديوهات WEBTN</h1>
-      <p>شاهد أحدث الفيديوهات والمحتوى المرئي من منتديات ويب تونس.</p>
-    </section>
+  <div class="page">
 
-    <section class="toolbar">
-      <div class="count" id="video-count">جارٍ تحميل الفيديوهات...</div>
-      <input class="search" id="search" type="search"
-             placeholder="ابحث عن فيديو...">
-    </section>
+    <main class="feed-area" id="feed-area">
+      <section class="feed" id="feed">
+        <div class="status">
+          <div class="spinner"></div>
+          جارٍ تحميل فيديوهات WEBTN...
+        </div>
+      </section>
+    </main>
 
-    <section class="videos" id="videos">
-      <div class="loading">جارٍ تحميل مكتبة الفيديوهات...</div>
-    </section>
-  </main>
+    <aside class="sidebar">
+      <div class="side-logo">
+        <div class="side-logo-icon">▶</div>
+        <div>
+          <h1>WEBTN Videos</h1>
+          <p>منصة الفيديوهات الرسمية</p>
+        </div>
+      </div>
 
-  <div class="player-overlay" id="player-overlay">
-    <div class="player-box">
-      <button class="close-player" id="close-player" aria-label="إغلاق">×</button>
-      <iframe class="player-frame" id="player-frame"
-        title="مشغل فيديو WEBTN"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        allowfullscreen></iframe>
-    </div>
+      <div class="side-title">مرحباً بك في المنصة</div>
+
+      <p class="side-description">
+        شاهد محتوى منتديات ويب تونس بطريقة جديدة.
+        مرّر للأسفل لاكتشاف الفيديو التالي، واستمتع بمشاهدة متواصلة
+        وسهلة.
+      </p>
+
+      <div class="side-stat">
+        <span>عدد الفيديوهات</span>
+        <strong id="side-count">—</strong>
+      </div>
+
+      <div class="side-stat">
+        <span>مصدر المحتوى</span>
+        <strong>YouTube</strong>
+      </div>
+
+      <div class="side-tip">
+        <strong>طريقة المشاهدة</strong>
+        <br>
+        استخدم عجلة الفأرة أو التمرير الرأسي للانتقال بين الفيديوهات.
+        على الهاتف، اسحب الشاشة للأعلى أو للأسفل.
+      </div>
+
+      <div class="side-bottom">
+        جميع الفيديوهات من قناة WEBTN الرسمية.
+        <br>
+        <a href="https://webtn.ahlamontada.com/" target="_blank" rel="noopener">
+          منتديات ويب تونس
+        </a>
+      </div>
+    </aside>
+
   </div>
 
-  <footer>WEBTN Videos © منتديات ويب تونس</footer>
-
   <script>
-    const DATA_URL = 'https://raw.githubusercontent.com/webtn-dev/webtn-videos/main/public/videos.json';
+    const DATA_URL =
+      'https://raw.githubusercontent.com/webtn-dev/webtn-videos/main/public/videos.json';
 
-    const videosElement = document.getElementById('videos');
-    const countElement = document.getElementById('video-count');
-    const searchElement = document.getElementById('search');
-    const overlay = document.getElementById('player-overlay');
-    const playerFrame = document.getElementById('player-frame');
-    const closePlayer = document.getElementById('close-player');
+    const feed = document.getElementById('feed');
+    const search = document.getElementById('search');
+    const sideCount = document.getElementById('side-count');
 
     let allVideos = [];
-
-    function formatViews(value) {
-      const number = Number(value || 0);
-      return number.toLocaleString('ar');
-    }
-
-    function formatDate(value) {
-      if (!value) return '';
-      return new Date(value).toLocaleDateString('ar', {
-        year: 'numeric',
-        month: 'short',
-        day: 'numeric'
-      });
-    }
-
-    function openVideo(id) {
-      playerFrame.src = 'https://www.youtube-nocookie.com/embed/' +
-        encodeURIComponent(id) + '?autoplay=1&rel=0';
-      overlay.classList.add('open');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeVideo() {
-      overlay.classList.remove('open');
-      playerFrame.src = '';
-      document.body.style.overflow = '';
-    }
-
-    function renderVideos(items) {
-      countElement.textContent =
-        'عدد الفيديوهات: ' + items.length.toLocaleString('ar');
-
-      if (!items.length) {
-        videosElement.innerHTML =
-          '<div class="empty">لا توجد فيديوهات مطابقة لبحثك.</div>';
-        return;
-      }
-
-      videosElement.innerHTML = items.map(video => {
-        const title = escapeHTML(video.title || 'فيديو من WEBTN');
-        const id = escapeHTML(video.id || '');
-        const thumbnail = escapeHTML(video.thumbnail || '');
-
-        return `
-          <article class="video-card">
-            <div class="thumbnail" data-video="${id}" role="button"
-                 tabindex="0" aria-label="تشغيل ${title}">
-              <img src="${thumbnail}" alt="${title}" loading="lazy">
-              <span class="play">▶</span>
-            </div>
-            <div class="video-info">
-              <h2 class="video-title">${title}</h2>
-              <div class="video-meta">
-                <span>${formatDate(video.publishedAt)}</span>
-                <span>${formatViews(video.viewCount)} مشاهدة</span>
-              </div>
-            </div>
-          </article>`;
-      }).join('');
-
-      videosElement.querySelectorAll('[data-video]').forEach(item => {
-        item.addEventListener('click', () => openVideo(item.dataset.video));
-        item.addEventListener('keydown', event => {
-          if (event.key === 'Enter' || event.key === ' ') {
-            event.preventDefault();
-            openVideo(item.dataset.video);
-          }
-        });
-      });
-    }
+    let observer = null;
 
     function escapeHTML(value) {
-      return String(value).replace(/[&<>"']/g, char => ({
+      return String(value ?? '').replace(/[&<>"']/g, char => ({
         '&': '&amp;',
         '<': '&lt;',
         '>': '&gt;',
@@ -397,42 +691,227 @@
       })[char]);
     }
 
-    async function loadVideos() {
-      try {
-        const response = await fetch(DATA_URL, { cache: 'no-store' });
-        if (!response.ok) throw new Error('HTTP ' + response.status);
+    function formatViews(value) {
+      return Number(value || 0).toLocaleString('ar');
+    }
 
-        const data = await response.json();
-        allVideos = Array.isArray(data.videos) ? data.videos : [];
+    function formatDate(value) {
+      if (!value) return '';
 
-        renderVideos(allVideos);
-      } catch (error) {
-        countElement.textContent = 'تعذر تحميل الفيديوهات';
-        videosElement.innerHTML =
-          '<div class="error">حدث خطأ أثناء تحميل المكتبة. يرجى المحاولة لاحقاً.</div>';
+      const date = new Date(value);
+
+      if (Number.isNaN(date.getTime())) return '';
+
+      return date.toLocaleDateString('ar', {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric'
+      });
+    }
+
+    function stopObserver() {
+      if (observer) {
+        observer.disconnect();
+        observer = null;
       }
     }
 
-    searchElement.addEventListener('input', () => {
-      const query = searchElement.value.trim().toLowerCase();
-      const filtered = allVideos.filter(video =>
-        (video.title || '').toLowerCase().includes(query) ||
-        (video.description || '').toLowerCase().includes(query)
-      );
+    function createPlayer(card) {
+      if (card.classList.contains('is-playing')) return;
+
+      const id = card.dataset.videoId;
+      if (!id) return;
+
+      const stage = card.querySelector('.reel-stage');
+      const poster = card.querySelector('.reel-poster');
+
+      const iframe = document.createElement('iframe');
+
+      iframe.className = 'reel-player';
+      iframe.title = 'فيديو WEBTN';
+      iframe.allow =
+        'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+
+      iframe.src =
+        'https://www.youtube-nocookie.com/embed/' +
+        encodeURIComponent(id) +
+        '?autoplay=1&mute=1&playsinline=1&controls=1&rel=0';
+
+      stage.insertBefore(iframe, poster.nextSibling);
+      card.classList.add('is-playing');
+    }
+
+    function stopPlayer(card) {
+      const iframe = card.querySelector('.reel-player');
+
+      if (iframe) {
+        iframe.src = '';
+        iframe.remove();
+      }
+
+      card.classList.remove('is-playing');
+    }
+
+    function setupObserver() {
+      stopObserver();
+
+      observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          const card = entry.target;
+
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.65) {
+            createPlayer(card);
+          } else {
+            stopPlayer(card);
+          }
+        });
+      }, {
+        root: document.getElementById('feed-area'),
+        threshold: [0, 0.65, 1]
+      });
+
+      feed.querySelectorAll('.reel').forEach(card => {
+        observer.observe(card);
+      });
+    }
+
+    function renderVideos(items) {
+      stopObserver();
+
+      if (!items.length) {
+        feed.innerHTML = `
+          <div class="empty-state">
+            لا توجد فيديوهات مطابقة لبحثك.
+          </div>
+        `;
+
+        sideCount.textContent = '0';
+        return;
+      }
+
+      sideCount.textContent = items.length.toLocaleString('ar');
+
+      feed.innerHTML = items.map((video, index) => {
+        const id = escapeHTML(video.id || '');
+        const title = escapeHTML(video.title || 'فيديو من WEBTN');
+        const thumbnail = escapeHTML(
+          video.thumbnail ||
+          (video.id ? 'https://i.ytimg.com/vi/' + encodeURIComponent(video.id) + '/hqdefault.jpg' : '')
+        );
+
+        const date = formatDate(video.publishedAt);
+        const views = formatViews(video.viewCount);
+
+        const videoUrl =
+          'https://www.youtube.com/watch?v=' +
+          encodeURIComponent(video.id || '');
+
+        return `
+          <article class="reel" data-video-id="${id}">
+
+            <div class="reel-stage">
+
+              <img
+                class="reel-poster"
+                src="${thumbnail}"
+                alt="${title}"
+                loading="${index < 2 ? 'eager' : 'lazy'}"
+              >
+
+              <div class="reel-gradient"></div>
+
+              <button
+                class="reel-play"
+                type="button"
+                aria-label="تشغيل الفيديو"
+              >▶</button>
+
+              <div class="reel-caption">
+
+                <div class="reel-channel">
+                  <span class="channel-avatar">▶</span>
+                  <span>WEBTN | ويب تونس</span>
+                </div>
+
+                <h2 class="reel-title">${title}</h2>
+
+                <div class="reel-meta">
+                  <span>${date}</span>
+                  <span>${views} مشاهدة</span>
+                </div>
+
+                <a
+                  class="reel-youtube"
+                  href="${videoUrl}"
+                  target="_blank"
+                  rel="noopener"
+                >مشاهدة على YouTube ↗</a>
+
+              </div>
+            </div>
+
+          </article>
+        `;
+      }).join('');
+
+      feed.querySelectorAll('.reel-play').forEach(button => {
+        button.addEventListener('click', () => {
+          createPlayer(button.closest('.reel'));
+        });
+      });
+
+      setupObserver();
+    }
+
+    async function loadVideos() {
+      try {
+        const response = await fetch(DATA_URL, {
+          cache: 'no-store'
+        });
+
+        if (!response.ok) {
+          throw new Error('HTTP ' + response.status);
+        }
+
+        const data = await response.json();
+
+        allVideos = Array.isArray(data.videos) ? data.videos : [];
+
+        renderVideos(allVideos);
+
+      } catch (error) {
+        console.error('WEBTN Videos:', error);
+
+        feed.innerHTML = `
+          <div class="empty-state">
+            تعذر تحميل الفيديوهات حالياً.
+            <br>
+            يرجى تحديث الصفحة والمحاولة مرة أخرى.
+          </div>
+        `;
+
+        sideCount.textContent = '—';
+      }
+    }
+
+    search.addEventListener('input', () => {
+      const query = search.value.trim().toLowerCase();
+
+      const filtered = allVideos.filter(video => {
+        const title = (video.title || '').toLowerCase();
+        const description = (video.description || '').toLowerCase();
+
+        return title.includes(query) || description.includes(query);
+      });
+
       renderVideos(filtered);
-    });
-
-    closePlayer.addEventListener('click', closeVideo);
-
-    overlay.addEventListener('click', event => {
-      if (event.target === overlay) closeVideo();
-    });
-
-    document.addEventListener('keydown', event => {
-      if (event.key === 'Escape') closeVideo();
     });
 
     loadVideos();
   </script>
+
 </body>
 </html>
+```
