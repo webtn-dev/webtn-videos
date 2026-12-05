@@ -3,130 +3,177 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#07111f">
+  <meta name="theme-color" content="#060f1c">
   <meta name="description" content="شاهد فيديوهات منتديات ويب تونس WEBTN بطريقة المقاطع العمودية المتتابعة.">
   <title>WEBTN Videos | فيديوهات ويب تونس</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: dark;
-      --bg: #07111f;
-      --surface: #0d1a2b;
-      --surface-2: #12243a;
+      --bg: #060f1c;
+      --surface: #0c1a2d;
+      --surface-2: #11243c;
       --blue: #2585ff;
-      --blue-2: #55a4ff;
-      --text: #f5f8ff;
-      --muted: #9aabc1;
+      --blue-2: #5ba8ff;
+      --blue-3: #a9d0ff;
+      --text: #f4f8ff;
+      --muted: #94a8c2;
       --line: rgba(255,255,255,.09);
-      --header-h: 76px;
+      --radius: 16px;
+      --header-h: 72px;
     }
     * { box-sizing: border-box; }
-    html { background: var(--bg); scroll-behavior: smooth; }
+    html { background: var(--bg); }
     body {
       margin: 0; min-height: 100vh; overflow: hidden; color: var(--text);
-      font-family: 'Tajawal', sans-serif;
-      background: radial-gradient(ellipse at 50% -12%, #1b4775 0, transparent 43%), var(--bg);
+      font-family: 'Tajawal', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+      background:
+        radial-gradient(ellipse 60% 40% at 50% -8%, #1a4a80 0, transparent 70%),
+        radial-gradient(ellipse 40% 30% at 100% 100%, #0d2f5a55 0, transparent 70%),
+        var(--bg);
     }
     button, input { font: inherit; }
-    button, a { -webkit-tap-highlight-color: transparent; }
-    button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--blue-2); outline-offset: 3px; }
+    a, button { -webkit-tap-highlight-color: transparent; }
+    svg { display: block; flex: 0 0 auto; }
+    :focus-visible { outline: 2px solid var(--blue-2); outline-offset: 3px; }
 
+    /* ===== Top bar ===== */
     .topbar {
-      height: var(--header-h); padding: 0 clamp(14px, 3vw, 42px); display: flex; align-items: center;
-      justify-content: space-between; gap: 18px; position: relative; z-index: 20;
-      background: rgba(5,13,24,.88); border-bottom: 1px solid var(--line); backdrop-filter: blur(18px);
+      height: var(--header-h); padding: 0 clamp(12px, 3vw, 40px); display: flex; align-items: center;
+      justify-content: space-between; gap: 16px; position: relative; z-index: 20;
+      background: linear-gradient(180deg, rgba(4,11,22,.94), rgba(6,15,28,.82));
+      border-bottom: 1px solid var(--line); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    }
+    .topbar::after {
+      content: ""; position: absolute; inset: auto 0 -1px; height: 1px; pointer-events: none;
+      background: linear-gradient(90deg, transparent, var(--blue) 50%, transparent); opacity: .55;
     }
     .brand { display: flex; align-items: center; gap: 12px; min-width: 0; color: var(--text); text-decoration: none; }
     .brand-mark {
-      width: 43px; height: 43px; display: grid; place-items: center; flex: 0 0 auto;
-      border-radius: 14px; color: white; font-size: 18px;
-      background: linear-gradient(145deg, #55a7ff, #1261d5); box-shadow: 0 8px 24px #1675ed40;
+      width: 42px; height: 42px; display: grid; place-items: center; flex: 0 0 auto; border-radius: 13px; color: #fff;
+      background: linear-gradient(145deg, #5ba8ff, #1160d8); box-shadow: 0 8px 22px #1675ed4d, inset 0 1px 0 #ffffff55;
     }
-    .brand-copy { display: grid; gap: 1px; }
-    .brand-name { font-size: 22px; font-weight: 900; letter-spacing: -.5px; line-height: 1; white-space: nowrap; }
+    .brand-copy { display: grid; gap: 2px; min-width: 0; }
+    .brand-name { font-size: 22px; font-weight: 900; line-height: 1; white-space: nowrap; direction: ltr; text-align: right; }
     .brand-name span { color: var(--blue-2); }
-    .brand-tagline { color: var(--muted); font-size: 11px; font-weight: 500; }
-    .header-actions { display: flex; align-items: center; gap: 9px; }
-    .search-wrap { position: relative; }
-    .search-icon { position: absolute; right: 13px; top: 50%; transform: translateY(-50%); color: #8297b1; pointer-events: none; }
+    .brand-tagline { color: var(--muted); font-size: 11.5px; font-weight: 500; white-space: nowrap; }
+    .header-actions { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .search-wrap { position: relative; display: block; }
+    .search-icon { position: absolute; right: 13px; top: 50%; transform: translateY(-50%); color: #7f95b2; pointer-events: none; }
     .search-box {
-      width: clamp(150px, 20vw, 250px); height: 42px; padding: 0 38px 0 13px; color: white;
-      background: rgba(255,255,255,.055); border: 1px solid var(--line); border-radius: 12px; outline: none;
-      transition: border-color .2s, background .2s;
+      width: clamp(140px, 22vw, 270px); height: 42px; padding: 0 40px 0 14px; color: #fff; font-size: 14px;
+      background: rgba(255,255,255,.06); border: 1px solid var(--line); border-radius: 12px; outline: none;
+      transition: border-color .2s, background .2s, box-shadow .2s;
     }
-    .search-box::placeholder { color: #8292a8; }
-    .search-box:focus { border-color: #398fff; background: rgba(255,255,255,.08); }
+    .search-box::placeholder { color: #7f92ab; }
+    .search-box::-webkit-search-cancel-button { filter: invert(.8); }
+    .search-box:focus { border-color: #3d93ff; background: rgba(255,255,255,.09); box-shadow: 0 0 0 3px #2585ff26; }
     .sound-button, .channel-button {
-      min-height: 42px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 0 14px; border-radius: 12px; color: white; font-size: 13px; font-weight: 800;
-      text-decoration: none; white-space: nowrap; cursor: pointer; transition: transform .2s, background .2s, border-color .2s;
+      min-height: 42px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 15px;
+      border-radius: 12px; color: #fff; font-size: 13px; font-weight: 800; text-decoration: none; white-space: nowrap;
+      cursor: pointer; transition: transform .2s, background .2s, border-color .2s;
     }
-    .sound-button { border: 1px solid #398fff70; background: #1675ed22; }
-    .sound-button:hover { background: #1675ed3b; transform: translateY(-1px); }
-    .sound-button.is-enabled { background: #0b8b63; border-color: #21c994; }
-    .channel-button { background: #e62117; border: 1px solid #ff655d55; }
-    .channel-button:hover { background: #c91d15; transform: translateY(-1px); }
+    .sound-button { border: 1px solid #3d93ff80; background: #1675ed26; }
+    .sound-button:hover { background: #1675ed42; transform: translateY(-1px); }
+    .sound-button.is-enabled { background: #0c8f68; border-color: #28d6a0; }
+    .channel-button { background: #e32119; border: 1px solid #ff6a6350; }
+    .channel-button:hover { background: #c71d16; transform: translateY(-1px); }
 
+    /* ===== Layout ===== */
     .page { height: calc(100svh - var(--header-h)); display: grid; grid-template-columns: minmax(0,1fr) 320px; direction: ltr; }
     .feed-area {
       min-width: 0; height: 100%; overflow-y: auto; overflow-x: hidden; padding: 18px 14px 24px;
-      scroll-snap-type: y mandatory; overscroll-behavior-y: contain; scrollbar-width: thin; scrollbar-color: #344b68 transparent;
+      scroll-snap-type: y mandatory; overscroll-behavior-y: contain; scrollbar-width: thin; scrollbar-color: #35507a transparent;
     }
     .feed-area::-webkit-scrollbar { width: 6px; }
-    .feed-area::-webkit-scrollbar-thumb { background: #344b68; border-radius: 10px; }
+    .feed-area::-webkit-scrollbar-thumb { background: #35507a; border-radius: 10px; }
     .feed { direction: rtl; display: flex; flex-direction: column; align-items: center; gap: 20px; max-width: 760px; margin: 0 auto; }
     .reel {
       width: 100%; min-height: calc(100svh - var(--header-h) - 42px); display: flex; align-items: center; justify-content: center;
-      gap: 15px; direction: ltr; scroll-snap-align: start; scroll-snap-stop: always;
+      gap: 16px; direction: ltr; scroll-snap-align: start; scroll-snap-stop: always;
     }
     .reel-stage {
       position: relative; width: min(100%, 430px); height: min(calc(100svh - 116px), 790px); aspect-ratio: 9 / 16;
-      overflow: hidden; flex: 0 0 auto; isolation: isolate; border-radius: 22px; background: #02060c;
-      border: 1px solid rgba(255,255,255,.13); box-shadow: 0 24px 70px #0009, 0 0 0 1px #ffffff08;
+      overflow: hidden; flex: 0 0 auto; isolation: isolate; border-radius: 24px; background: #02060c;
+      border: 1px solid rgba(255,255,255,.12); box-shadow: 0 22px 60px #0008;
+      opacity: .78; transform: scale(.975);
+      transition: opacity .35s, transform .35s, box-shadow .35s, border-color .35s;
+    }
+    .reel.is-active .reel-stage {
+      opacity: 1; transform: none; border-color: #5ba8ff70;
+      box-shadow: 0 26px 80px #000a, 0 0 0 1px #2585ff55, 0 0 60px #2585ff30;
     }
     .reel-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #03070d; z-index: 1; }
     .reel-player-shell { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; background: #000; }
     .reel-player-shell iframe { width: 100%; height: 100%; border: 0; display: block; }
-    .reel-gradient { position: absolute; inset: 30% 0 0; z-index: 3; pointer-events: none; background: linear-gradient(180deg, transparent 0%, #0002 38%, #000e 100%); }
+    .reel-gradient { position: absolute; inset: 35% 0 0; z-index: 3; pointer-events: none; background: linear-gradient(180deg, transparent, #0003 40%, #000d 100%); }
     .reel-play {
-      position: absolute; z-index: 5; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 70px; height: 70px;
-      display: grid; place-items: center; border: 1px solid #ffffff80; border-radius: 50%; color: white;
-      background: linear-gradient(145deg, #3998ff, #1266df); box-shadow: 0 10px 35px #0009; font-size: 25px; cursor: pointer;
-      transition: transform .2s, filter .2s;
+      position: absolute; z-index: 5; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 72px; height: 72px;
+      display: grid; place-items: center; padding: 0; border: 1px solid #ffffff90; border-radius: 50%; color: #fff;
+      background: linear-gradient(145deg, #4aa1ff, #1262dc); box-shadow: 0 10px 34px #000a, 0 0 0 8px #2585ff2e;
+      cursor: pointer; transition: transform .2s, filter .2s;
     }
+    .reel-play svg { margin-left: -3px; }
     .reel-play:hover { transform: translate(-50%,-50%) scale(1.08); filter: brightness(1.12); }
     .reel.is-playing .reel-play { display: none; }
-    .reel-caption { position: absolute; z-index: 4; right: 20px; left: 20px; bottom: 22px; pointer-events: none; text-shadow: 0 2px 12px #000; }
-    .reel-channel { display: flex; align-items: center; gap: 9px; margin-bottom: 12px; font-size: 13px; font-weight: 800; }
-    .channel-avatar { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: linear-gradient(145deg,#4aa5ff,#125bc4); border: 1px solid #ffffff80; }
-    .reel-title { margin: 0 0 10px; font-size: 18px; line-height: 1.5; font-weight: 900; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-    .reel-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; color: #d4deeb; font-size: 12px; }
-    .reel-youtube { pointer-events: auto; display: inline-flex; align-items: center; gap: 7px; margin-top: 13px; padding: 8px 12px; border-radius: 9px; color: white; text-decoration: none; font-size: 12px; font-weight: 700; background: #ffffff24; border: 1px solid #ffffff20; }
-    .reel-youtube:hover { background: #ffffff3b; }
-    .reel-number { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 13px; color: #c9dcf5; background: #ffffff0b; border: 1px solid var(--line); font-size: 13px; font-weight: 800; }
+    .reel-caption { position: absolute; z-index: 4; right: 20px; left: 20px; bottom: 22px; direction: rtl; pointer-events: none; text-shadow: 0 2px 12px #000; }
+    .reel-channel { display: flex; align-items: center; gap: 9px; margin-bottom: 11px; font-size: 13px; font-weight: 800; }
+    .channel-avatar { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: linear-gradient(145deg,#55a9ff,#1258c0); border: 1px solid #ffffff80; }
+    .reel-title { margin: 0 0 10px; font-size: 18px; line-height: 1.55; font-weight: 800; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .reel-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px; }
+    .chip { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 99px; color: #e4edf9; background: #ffffff1c; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+    .reel-youtube {
+      pointer-events: auto; display: inline-flex; align-items: center; gap: 8px; margin-top: 13px; padding: 9px 13px;
+      border-radius: 10px; color: #fff; text-decoration: none; font-size: 12.5px; font-weight: 700;
+      background: #ffffff22; border: 1px solid #ffffff26; transition: background .2s;
+    }
+    .reel-youtube:hover { background: #ffffff3a; }
+    .reel-number {
+      width: 40px; height: 40px; display: grid; place-items: center; border-radius: 12px; color: var(--blue-3);
+      background: #2585ff14; border: 1px solid #2585ff3a; font-size: 13px; font-weight: 800; align-self: flex-start; margin-top: 8px;
+    }
 
-    .sidebar { direction: rtl; padding: 30px 25px; display: flex; flex-direction: column; background: linear-gradient(180deg, #0e1d30, #0a1626); border-left: 1px solid var(--line); }
-    .side-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 34px; }
-    .side-brand-mark { width: 49px; height: 49px; display: grid; place-items: center; border-radius: 15px; background: linear-gradient(145deg,#55a7ff,#1261d5); font-size: 20px; box-shadow: 0 9px 25px #1675ed35; }
-    .side-brand h1 { margin: 0; font-size: 21px; font-weight: 900; }
+    /* ===== Sidebar ===== */
+    .sidebar {
+      direction: rtl; padding: 28px 24px; display: flex; flex-direction: column; overflow-y: auto;
+      background: linear-gradient(180deg, #0d1e34, #091524); border-left: 1px solid var(--line);
+    }
+    .side-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 28px; }
+    .side-brand-mark { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 15px; background: linear-gradient(145deg,#5ba8ff,#1160d8); box-shadow: 0 9px 24px #1675ed38; }
+    .side-brand h1 { margin: 0; font-size: 20px; font-weight: 900; direction: ltr; text-align: right; }
     .side-brand p { margin: 3px 0 0; color: var(--muted); font-size: 12px; }
-    .eyebrow { margin-bottom: 10px; color: var(--blue-2); font-size: 12px; font-weight: 900; }
-    .side-heading { margin: 0 0 12px; font-size: 25px; line-height: 1.35; font-weight: 900; }
-    .side-description { margin: 0 0 24px; color: #aebdd0; font-size: 14px; line-height: 2; }
-    .side-stat { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 15px 0; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 13px; }
-    .side-stat strong { color: white; font-size: 17px; }
-    .side-tip { margin-top: 25px; padding: 16px; border: 1px solid #2585ff45; border-radius: 14px; color: #c5ddff; background: linear-gradient(145deg,#2585ff18,#2585ff08); font-size: 13px; line-height: 1.9; }
-    .side-tip strong { display: block; margin-bottom: 4px; color: white; }
-    .side-bottom { margin-top: auto; padding-top: 25px; color: #788ba4; font-size: 12px; line-height: 2; }
-    .side-bottom a { color: #69adff; text-decoration: none; }
-    .status, .empty-state { width: 100%; padding: 52px 20px; text-align: center; color: var(--muted); font-size: 15px; direction: rtl; }
-    .spinner { width: 36px; height: 36px; margin: 0 auto 16px; border: 3px solid #ffffff20; border-top-color: var(--blue); border-radius: 50%; animation: spin .8s linear infinite; }
+    .side-heading { margin: 0 0 12px; font-size: 24px; line-height: 1.4; font-weight: 900; }
+    .side-description { margin: 0 0 22px; color: #adbdd2; font-size: 14px; line-height: 2; }
+    .side-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 4px; }
+    .side-stat { padding: 14px; border-radius: 14px; background: #ffffff08; border: 1px solid var(--line); }
+    .side-stat span { display: block; color: var(--muted); font-size: 12px; margin-bottom: 6px; }
+    .side-stat strong { color: #fff; font-size: 22px; font-weight: 900; line-height: 1; }
+    .side-tip { margin-top: 20px; padding: 16px; border: 1px solid #2585ff45; border-radius: 14px; color: #c5ddff; background: linear-gradient(145deg,#2585ff1c,#2585ff08); font-size: 13px; line-height: 1.9; }
+    .side-tip strong { display: block; margin-bottom: 4px; color: #fff; }
+    .side-bottom { margin-top: auto; padding-top: 24px; color: #7a8ea8; font-size: 12px; line-height: 2; }
+    .side-bottom a { color: #6bb0ff; text-decoration: none; }
+    .side-bottom a:hover { text-decoration: underline; }
+
+    /* ===== States ===== */
+    .status, .empty-state { width: 100%; padding: 60px 20px; text-align: center; color: var(--muted); font-size: 15px; line-height: 1.9; direction: rtl; }
+    .empty-state svg { margin: 0 auto 14px; color: var(--blue-2); }
+    .retry { margin-top: 16px; padding: 10px 20px; border: 1px solid #3d93ff80; border-radius: 12px; color: #fff; background: #1675ed30; font-weight: 800; cursor: pointer; transition: background .2s; }
+    .retry:hover { background: #1675ed55; }
+    .skeleton { width: min(100%, 430px); height: min(calc(100svh - 116px), 790px); border-radius: 24px; border: 1px solid var(--line); background: linear-gradient(110deg, #0c1a2d 30%, #14294a 50%, #0c1a2d 70%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; display: grid; place-items: center; }
+    .spinner { width: 38px; height: 38px; border: 3px solid #ffffff20; border-top-color: var(--blue); border-radius: 50%; animation: spin .8s linear infinite; }
+    .loading-text { margin-top: 14px; color: var(--muted); font-size: 14px; text-align: center; }
     @keyframes spin { to { transform: rotate(360deg); } }
-    .toast { position: fixed; z-index: 50; left: 50%; bottom: 24px; transform: translate(-50%, 16px); padding: 11px 17px; border: 1px solid #ffffff20; border-radius: 12px; color: white; background: #10243b; box-shadow: 0 12px 35px #0008; font-size: 13px; opacity: 0; pointer-events: none; transition: .25s; white-space: nowrap; }
+    @keyframes shimmer { to { background-position: -200% 0; } }
+    .toast {
+      position: fixed; z-index: 50; left: 50%; bottom: 24px; transform: translate(-50%, 16px); max-width: calc(100vw - 28px);
+      padding: 11px 18px; border: 1px solid #5ba8ff40; border-radius: 12px; color: #fff; background: #10263f;
+      box-shadow: 0 12px 35px #0009; font-size: 13px; line-height: 1.6; text-align: center; opacity: 0; pointer-events: none; transition: .25s;
+    }
     .toast.show { opacity: 1; transform: translate(-50%,0); }
 
+    /* ===== Responsive ===== */
     @media (max-width: 900px) {
       .page { display: block; }
       .sidebar, .reel-number { display: none; }
@@ -136,36 +183,38 @@
       .reel-stage { height: min(calc(100svh - 104px), 790px); }
     }
     @media (max-width: 620px) {
-      :root { --header-h: 64px; }
+      :root { --header-h: 62px; }
       .topbar { padding: 0 10px; gap: 8px; }
       .brand { gap: 8px; }
-      .brand-mark { width: 36px; height: 36px; border-radius: 11px; font-size: 15px; }
-      .brand-name { font-size: 18px; }
+      .brand-mark { width: 36px; height: 36px; border-radius: 11px; }
+      .brand-name { font-size: 17px; }
       .brand-tagline { display: none; }
       .header-actions { gap: 6px; }
-      .search-box { width: min(27vw, 125px); height: 37px; padding-right: 32px; font-size: 12px; }
-      .search-icon { right: 10px; }
-      .sound-button, .channel-button { min-height: 37px; padding: 0 9px; border-radius: 10px; font-size: 11px; gap: 5px; }
+      .search-box { width: min(28vw, 120px); height: 38px; padding: 0 30px 0 8px; font-size: 12px; }
+      .search-icon { right: 9px; }
+      .sound-button, .channel-button { min-height: 38px; padding: 0 10px; border-radius: 10px; font-size: 11px; gap: 5px; }
       .channel-button .button-label { display: none; }
-      .page { height: calc(100svh - var(--header-h)); }
-      .feed-area { padding: 0; scroll-snap-type: y mandatory; }
+      .feed-area { padding: 0; }
       .feed { gap: 0; }
       .reel { min-height: calc(100svh - var(--header-h)); padding: 0; }
-      .reel-stage { width: 100%; height: calc(100svh - var(--header-h)); max-height: none; border-radius: 0; border: 0; box-shadow: none; }
-      .reel-caption { right: 17px; left: 17px; bottom: max(22px, env(safe-area-inset-bottom)); }
+      .reel-stage, .skeleton { width: 100%; height: calc(100svh - var(--header-h)); max-height: none; border-radius: 0; border: 0; box-shadow: none; opacity: 1; transform: none; }
+      .reel.is-active .reel-stage { box-shadow: none; border: 0; }
+      .reel-caption { right: 16px; left: 16px; bottom: max(22px, env(safe-area-inset-bottom)); }
       .reel-title { font-size: 16px; }
-      .reel-play { width: 60px; height: 60px; }
+      .reel-play { width: 62px; height: 62px; }
     }
+    @media (max-width: 380px) { .sound-button #sound-label { display: none; } .sound-button { padding: 0 11px; } }
     @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
     }
   </style>
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="./" aria-label="WEBTN Videos">
-      <span class="brand-mark" aria-hidden="true">▶</span>
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+      </span>
       <span class="brand-copy">
         <span class="brand-name">WEBTN <span>Videos</span></span>
         <span class="brand-tagline">مساحتك لمشاهدة محتوى ويب تونس</span>
@@ -173,14 +222,17 @@
     </a>
     <div class="header-actions">
       <label class="search-wrap">
-        <span class="search-icon" aria-hidden="true">⌕</span>
-        <input class="search-box" id="search" type="search" placeholder="ابحث عن فيديو..." aria-label="البحث عن فيديو">
+        <span class="search-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </span>
+        <input class="search-box" id="search" type="search" placeholder="ابحث عن فيديو..." aria-label="البحث عن فيديو" autocomplete="off">
       </label>
       <button class="sound-button" id="sound-toggle" type="button" aria-pressed="false" title="تفعيل صوت الفيديوهات">
-        <span id="sound-icon" aria-hidden="true">◖</span><span id="sound-label">تفعيل الصوت</span>
+        <span id="sound-icon" aria-hidden="true"></span><span id="sound-label">تفعيل الصوت</span>
       </button>
-      <a class="channel-button" href="https://www.youtube.com/@forumwebtn" target="_blank" rel="noopener">
-        <span aria-hidden="true">▶</span><span class="button-label">قناة يوتيوب</span>
+      <a class="channel-button" href="https://www.youtube.com/@forumwebtn" target="_blank" rel="noopener" aria-label="قناة يوتيوب">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.3 5 12 5 12 5s-6.3 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2C2 8.76 2 12 2 12s0 3.24.4 4.8a2.5 2.5 0 0 0 1.76 1.77C5.7 19 12 19 12 19s6.3 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77C22 15.24 22 12 22 12s0-3.24-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg>
+        <span class="button-label">قناة يوتيوب</span>
       </a>
     </div>
   </header>
@@ -188,20 +240,23 @@
   <div class="page">
     <main class="feed-area" id="feed-area">
       <section class="feed" id="feed" aria-live="polite">
-        <div class="status"><div class="spinner"></div>جارٍ تحميل فيديوهات WEBTN...</div>
+        <div class="status"><div class="spinner" style="margin:0 auto"></div><div class="loading-text">جارٍ تحميل فيديوهات WEBTN...</div></div>
       </section>
     </main>
     <aside class="sidebar">
       <div class="side-brand">
-        <div class="side-brand-mark" aria-hidden="true">▶</div>
+        <div class="side-brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+        </div>
         <div><h1>WEBTN Videos</h1><p>منصة الفيديوهات الرسمية</p></div>
       </div>
-      <div class="eyebrow">اكتشف وشاهد</div>
       <h2 class="side-heading">محتوى ويب تونس،<br>بطريقة أقرب إليك.</h2>
       <p class="side-description">تابع أحدث فيديوهات منتديات ويب تونس في تجربة مشاهدة عمودية متواصلة. مرّر للأسفل للانتقال إلى المقطع التالي.</p>
-      <div class="side-stat"><span>عدد الفيديوهات المعروضة</span><strong id="side-count">—</strong></div>
-      <div class="side-stat"><span>مصدر المحتوى</span><strong>YouTube</strong></div>
-      <div class="side-tip"><strong>نصيحة للمشاهدة</strong>يمكنك استخدام عجلة الفأرة أو التمرير الرأسي للتنقل بين المقاطع. اضغط «تفعيل الصوت» مرة واحدة لطلب تشغيل الصوت خلال جلسة المشاهدة.</div>
+      <div class="side-stats">
+        <div class="side-stat"><span>الفيديوهات</span><strong id="side-count">—</strong></div>
+        <div class="side-stat"><span>المصدر</span><strong style="font-size:17px">YouTube</strong></div>
+      </div>
+      <div class="side-tip"><strong>نصيحة للمشاهدة</strong>استخدم عجلة الفأرة أو التمرير الرأسي للتنقل بين المقاطع. اضغط «تفعيل الصوت» مرة واحدة ليبقى اختيارك أثناء التنقل.</div>
       <div class="side-bottom">جميع الفيديوهات من قناة WEBTN الرسمية.<br><a href="https://webtn.ahlamontada.com/" target="_blank" rel="noopener">العودة إلى منتديات ويب تونس ↗</a></div>
     </aside>
   </div>
@@ -218,6 +273,12 @@
     const soundLabel = document.getElementById('sound-label');
     const soundIcon = document.getElementById('sound-icon');
     const toast = document.getElementById('toast');
+
+    const ICON_PLAY = '<svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';
+    const ICON_SOUND_ON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+    const ICON_SOUND_OFF = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="m22 9-6 6m0-6 6 6"/></svg>';
+    const ICON_YT = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.3 5 12 5 12 5s-6.3 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2C2 8.76 2 12 2 12s0 3.24.4 4.8a2.5 2.5 0 0 0 1.76 1.77C5.7 19 12 19 12 19s6.3 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77C22 15.24 22 12 22 12s0-3.24-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg>';
+    const ICON_EMPTY = '<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
 
     let allVideos = [];
     let observer = null;
@@ -254,7 +315,7 @@
       soundToggle.classList.toggle('is-enabled', audioEnabled);
       soundToggle.setAttribute('aria-pressed', String(audioEnabled));
       soundToggle.title = audioEnabled ? 'إيقاف الصوت' : 'تفعيل الصوت';
-      soundIcon.textContent = audioEnabled ? '♫' : '◖';
+      soundIcon.innerHTML = audioEnabled ? ICON_SOUND_ON : ICON_SOUND_OFF;
       soundLabel.textContent = audioEnabled ? 'الصوت مفعّل' : 'تفعيل الصوت';
     }
     function loadYouTubeAPI() {
@@ -351,11 +412,12 @@
       const id = card.dataset.videoId;
       if (!id) return;
       if (activeCard !== card) {
-        if (activeCard) activeCard.classList.remove('is-playing');
+        if (activeCard) activeCard.classList.remove('is-playing', 'is-active');
         activeCard = card;
         activeVideoId = '';
         destroyCurrentPlayer();
       }
+      card.classList.add('is-active');
       if (!ytReady || !window.YT || !window.YT.Player) {
         loadYouTubeAPI();
         return;
@@ -412,7 +474,7 @@
       destroyCurrentPlayer();
 
       if (!items.length) {
-        feed.innerHTML = '<div class="empty-state">لا توجد فيديوهات مطابقة لبحثك.</div>';
+        feed.innerHTML = '<div class="empty-state">' + ICON_EMPTY + 'لا توجد فيديوهات مطابقة لبحثك.<br>جرّب كلمات أخرى أو امسح خانة البحث.</div>';
         sideCount.textContent = '0';
         return;
       }
@@ -430,15 +492,15 @@
             <div class="reel-stage">
               <img class="reel-poster" src="${thumbnail}" alt="${title}" loading="${index < 2 ? 'eager' : 'lazy'}">
               <div class="reel-gradient"></div>
-              <button class="reel-play" type="button" aria-label="تشغيل الفيديو">▶</button>
+              <button class="reel-play" type="button" aria-label="تشغيل الفيديو">${ICON_PLAY}</button>
               <div class="reel-caption">
-                <div class="reel-channel"><span class="channel-avatar">▶</span><span>WEBTN | ويب تونس</span></div>
+                <div class="reel-channel"><span class="channel-avatar" aria-hidden="true">${ICON_YT}</span><span>WEBTN | ويب تونس</span></div>
                 <h2 class="reel-title">${title}</h2>
-                <div class="reel-meta"><span>${date}</span><span>${views} مشاهدة</span></div>
-                <a class="reel-youtube" href="${videoUrl}" target="_blank" rel="noopener">مشاهدة على YouTube ↗</a>
+                <div class="reel-meta">${date ? '<span class="chip">' + date + '</span>' : ''}<span class="chip">${views} مشاهدة</span></div>
+                <a class="reel-youtube" href="${videoUrl}" target="_blank" rel="noopener">${ICON_YT}<span>مشاهدة على YouTube</span></a>
               </div>
             </div>
-            <span class="reel-number">${(index + 1).toLocaleString('ar')}</span>
+            <span class="reel-number" aria-hidden="true">${(index + 1).toLocaleString('ar')}</span>
           </article>`;
       }).join('');
 
@@ -454,6 +516,7 @@
     }
 
     async function loadVideos() {
+      feed.innerHTML = '<div class="status"><div class="spinner" style="margin:0 auto"></div><div class="loading-text">جارٍ تحميل فيديوهات WEBTN...</div></div>';
       try {
         const response = await fetch(DATA_URL, { cache: 'no-store' });
         if (!response.ok) throw new Error('HTTP ' + response.status);
@@ -462,7 +525,8 @@
         renderVideos(allVideos);
       } catch (error) {
         console.error('WEBTN Videos:', error);
-        feed.innerHTML = '<div class="empty-state">تعذر تحميل الفيديوهات حالياً.<br>يرجى تحديث الصفحة والمحاولة مرة أخرى.</div>';
+        feed.innerHTML = '<div class="empty-state">تعذر تحميل الفيديوهات حالياً.<br>تحقق من اتصالك بالإنترنت ثم أعد المحاولة.<br><button class="retry" id="retry" type="button">إعادة المحاولة</button></div>';
+        document.getElementById('retry')?.addEventListener('click', loadVideos);
         sideCount.textContent = '—';
       }
     }
