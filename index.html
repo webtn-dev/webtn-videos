@@ -24,116 +24,938 @@
 <link rel="preconnect" href="https://i.ytimg.com" crossorigin>
 <link rel="dns-prefetch" href="https://www.youtube.com">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"فيديوهات ويب تونس WEBTN","url":"https://webtn-dev.github.io/webtn-videos/","inLanguage":"ar","publisher":{"@type":"Organization","name":"منتديات ويب تونس","url":"https://webtn.ahlamontada.com/","sameAs":["https://www.youtube.com/@forumwebtn"]},"potentialAction":{"@type":"SearchAction","target":"https://webtn-dev.github.io/webtn-videos/?q={search_term_string}","query-input":"required name=search_term_string"}}
-</script>
-<style>
-:root{color-scheme:dark;--bg:#050d1a;--s1:#0b1930;--s2:#12254a;--blue:#2a7bff;--blue2:#62a8ff;--blue3:#b4d5ff;--cyan:#38e1ff;--text:#f5f9ff;--muted:#93a8c6;--line:rgba(255,255,255,.1);--hh:68px;--vh:100svh}
-*{box-sizing:border-box}
-html{background:var(--bg);-webkit-text-size-adjust:100%}
-body{margin:0;height:100vh;height:100dvh;overflow:hidden;color:var(--text);font-family:'Tajawal',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;background:var(--bg)}
-button,input{font:inherit}a,button{-webkit-tap-highlight-color:transparent}svg{display:block;flex:0 0 auto}
-:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
-.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-/* خلفية سينمائية تتبع الفيديو الحالي */
-.ambient{position:fixed;inset:-10%;z-index:0;background:radial-gradient(ellipse 70% 50% at 50% 0,#1a4d96 0,transparent 70%),var(--bg);pointer-events:none}
-.ambient i{position:absolute;inset:0;background-size:cover;background-position:center;filter:blur(70px) saturate(1.5);opacity:0;transform:scale(1.2);transition:opacity .8s,background-image .8s}
-.ambient.on i{opacity:.42}
-.ambient::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#050d1acc,#050d1a99 40%,#050d1aee)}
-/* الشريط العلوي */
-.topbar{height:var(--hh);padding:0 clamp(12px,3vw,40px);display:flex;align-items:center;justify-content:space-between;gap:14px;position:relative;z-index:20;background:#050d1a99;border-bottom:1px solid var(--line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-.topbar::after{content:"";position:absolute;inset:auto 0 -1px;height:1px;background:linear-gradient(90deg,transparent,var(--cyan),var(--blue),transparent);opacity:.6}
-.brand{display:flex;align-items:center;gap:11px;color:var(--text);text-decoration:none;min-width:0}
-.mark{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;color:#fff;background:linear-gradient(140deg,var(--cyan),var(--blue) 55%,#1148c8);box-shadow:0 8px 24px #2a7bff55,inset 0 1px 0 #fff6}
-.bname{font-size:22px;font-weight:900;line-height:1;direction:ltr;white-space:nowrap}.bname b{color:var(--cyan)}
-.btag{display:block;margin-top:3px;color:var(--muted);font-size:11.5px;font-weight:500;white-space:nowrap}
-.actions{display:flex;align-items:center;gap:8px;min-width:0}
-.sw{position:relative}
-.sw svg{position:absolute;right:13px;top:50%;transform:translateY(-50%);color:#7f95b2;pointer-events:none}
-.search{width:clamp(140px,22vw,280px);height:42px;padding:0 40px 0 14px;color:#fff;font-size:14px;background:#ffffff10;border:1px solid var(--line);border-radius:13px;outline:none;transition:.2s}
-.search::placeholder{color:#7f92ab}.search:focus{border-color:var(--blue2);background:#ffffff18;box-shadow:0 0 0 3px #2a7bff30}
-.btn{min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 15px;border-radius:13px;color:#fff;font-size:13px;font-weight:800;text-decoration:none;white-space:nowrap;cursor:pointer;border:1px solid transparent;transition:transform .2s,background .2s}
-.btn:hover{transform:translateY(-1px)}
-.btn-sound{background:#2a7bff2b;border-color:#62a8ff80}.btn-sound:hover{background:#2a7bff48}
-.btn-sound.on{background:linear-gradient(135deg,#0fa97a,#13c995);border-color:#46e8b9}
-.btn-yt{background:linear-gradient(135deg,#ff3b30,#d71a12);border-color:#ff7d7650;box-shadow:0 6px 20px #e3211940}
-/* التخطيط */
-.page{position:relative;z-index:1;height:calc(100dvh - var(--hh));display:grid;grid-template-columns:minmax(0,1fr) 330px;direction:ltr}
-.area{min-width:0;height:100%;overflow-y:auto;overflow-x:hidden;scroll-snap-type:y mandatory;overscroll-behavior-y:contain;scrollbar-width:none;padding:0 14px}
-.area::-webkit-scrollbar{display:none}
-.feed{direction:rtl;display:flex;flex-direction:column;align-items:center;max-width:620px;margin:0 auto}
-.reel{width:100%;height:calc(100dvh - var(--hh));display:flex;align-items:center;justify-content:center;scroll-snap-align:start;scroll-snap-stop:always;padding:14px 0;direction:ltr}
-.stage{position:relative;height:100%;max-height:820px;aspect-ratio:9/16;max-width:100%;overflow:hidden;isolation:isolate;border-radius:26px;background:#02060c;border:1px solid #ffffff1f;box-shadow:0 24px 70px #000a;opacity:.55;transform:scale(.95);transition:opacity .4s,transform .4s,box-shadow .4s}
-.reel.act .stage{opacity:1;transform:none;box-shadow:0 28px 90px #000c,0 0 0 1.5px #62a8ffaa,0 0 70px #2a7bff44}
-.bg,.poster{position:absolute;inset:0;width:100%;height:100%}
-.bg{object-fit:cover;filter:blur(26px) brightness(.55);transform:scale(1.25);z-index:0}
-.poster{object-fit:contain;z-index:1}
-.shell{position:absolute;inset:0;z-index:2;background:#000}.shell iframe{width:100%;height:100%;border:0;display:block}
-.grad{position:absolute;inset:45% 0 0;z-index:3;pointer-events:none;background:linear-gradient(180deg,transparent,#0006 40%,#000e)}
-.idx{position:absolute;z-index:5;top:14px;right:14px;padding:5px 12px;border-radius:99px;font-size:12px;font-weight:800;background:#050d1a99;border:1px solid #ffffff22;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.play{position:absolute;z-index:5;top:50%;left:50%;transform:translate(-50%,-50%);width:78px;height:78px;display:grid;place-items:center;padding:0;border:1px solid #fff9;border-radius:50%;color:#fff;background:linear-gradient(140deg,var(--cyan),var(--blue) 60%,#1148c8);box-shadow:0 10px 36px #000a,0 0 0 9px #2a7bff30;cursor:pointer;transition:transform .2s;animation:pulse 2.2s infinite}
-.play svg{margin-left:-3px}.play:hover{transform:translate(-50%,-50%) scale(1.08)}.reel.go .play{display:none}
-@keyframes pulse{0%{box-shadow:0 10px 36px #000a,0 0 0 0 #38e1ff80}70%{box-shadow:0 10px 36px #000a,0 0 0 18px #38e1ff00}100%{box-shadow:0 10px 36px #000a,0 0 0 0 #38e1ff00}}
-.cap{position:absolute;z-index:4;right:18px;left:78px;bottom:24px;direction:rtl;pointer-events:none;text-shadow:0 2px 12px #000}
-.ch{display:flex;align-items:center;gap:9px;margin-bottom:10px;font-size:13px;font-weight:800}
-.av{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(140deg,var(--cyan),var(--blue));border:2px solid #fff}
-.ttl{margin:0 0 10px;font-size:18px;line-height:1.6;font-weight:800;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.meta{display:flex;flex-wrap:wrap;gap:7px;font-size:12px}
-.chip{padding:4px 10px;border-radius:99px;color:#e6eefb;background:#ffffff1f;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-/* أزرار جانبية */
-.rail{position:absolute;z-index:6;left:12px;bottom:24px;display:flex;flex-direction:column;gap:12px}
-.rb{width:48px;height:48px;display:grid;place-items:center;padding:0;border-radius:50%;color:#fff;cursor:pointer;background:#050d1a99;border:1px solid #ffffff2a;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);text-decoration:none;transition:transform .2s,background .2s}
-.rb:hover{transform:scale(1.1);background:#2a7bffcc}
-.prog{position:absolute;z-index:6;inset:auto 0 0;height:4px;background:#ffffff26}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--blue));transition:width .3s linear}
-/* الشريط الجانبي */
-.side{direction:rtl;padding:28px 24px;display:flex;flex-direction:column;overflow-y:auto;background:linear-gradient(180deg,#0b1930ee,#070f1fee);border-left:1px solid var(--line)}
-.side h2{margin:0 0 12px;font-size:25px;line-height:1.45;font-weight:900}
-.side p{margin:0 0 22px;color:#b3c3d9;font-size:14px;line-height:2}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.st{padding:14px;border-radius:15px;background:#ffffff0a;border:1px solid var(--line)}
-.st span{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}.st strong{font-size:22px;font-weight:900}
-.tip{margin-top:18px;padding:16px;border:1px solid #2a7bff50;border-radius:15px;color:#cfe3ff;background:linear-gradient(140deg,#2a7bff22,#2a7bff08);font-size:13px;line-height:1.9}.tip b{display:block;color:#fff;margin-bottom:3px}
-.sb{margin-top:auto;padding-top:24px;color:#7a8ea8;font-size:12px;line-height:2}.sb a{color:var(--blue2);text-decoration:none}.sb a:hover{text-decoration:underline}
-/* حالات */
-.status,.empty{width:100%;padding:70px 20px;text-align:center;color:var(--muted);font-size:15px;line-height:1.9;direction:rtl}
-.empty svg{margin:0 auto 14px;color:var(--blue2)}
-.retry{margin-top:16px;padding:10px 22px;border:1px solid #62a8ff80;border-radius:13px;color:#fff;background:#2a7bff35;font-weight:800;cursor:pointer}.retry:hover{background:#2a7bff60}
-.sk{height:calc(100dvh - var(--hh) - 28px);max-height:820px;aspect-ratio:9/16;max-width:100%;margin:14px auto;border-radius:26px;border:1px solid var(--line);background:linear-gradient(110deg,#0b1930 30%,#16305c 50%,#0b1930 70%);background-size:200% 100%;animation:sh 1.4s linear infinite}
-.spin{width:38px;height:38px;margin:0 auto 14px;border:3px solid #ffffff22;border-top-color:var(--cyan);border-radius:50%;animation:sp .8s linear infinite}
-@keyframes sp{to{transform:rotate(360deg)}}@keyframes sh{to{background-position:-200% 0}}
-.toast{position:fixed;z-index:50;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,16px);max-width:calc(100vw - 28px);padding:11px 18px;border:1px solid #62a8ff44;border-radius:13px;color:#fff;background:#10294a;box-shadow:0 12px 35px #0009;font-size:13px;line-height:1.6;text-align:center;opacity:0;pointer-events:none;transition:.25s}.toast.show{opacity:1;transform:translate(-50%,0)}
-/* الجوال */
-@media(max-width:900px){.page{display:block}.side{display:none}.area{padding:0 8px}}
-@media(max-width:620px){
-:root{--hh:60px}
-.topbar{padding:0 10px;gap:8px}.mark{width:36px;height:36px;border-radius:11px}.bname{font-size:17px}.btag{display:none}.actions{gap:6px}
-.search{width:min(30vw,120px);height:38px;padding:0 30px 0 8px;font-size:12px}.sw svg{right:9px}
-.btn{min-height:38px;padding:0 11px;border-radius:11px;font-size:11px;gap:5px}.btn-yt span{display:none}
-.area{padding:0}.reel{padding:0}
-.stage,.sk{max-height:none;width:100%;height:calc(100dvh - var(--hh));aspect-ratio:auto;border-radius:0;border:0;opacity:1;transform:none;box-shadow:none;margin:0}
-.reel.act .stage{box-shadow:none}
-.cap{right:14px;left:70px;bottom:calc(22px + env(safe-area-inset-bottom))}.rail{left:10px;bottom:calc(22px + env(safe-area-inset-bottom))}
-.prog{bottom:env(safe-area-inset-bottom)}.ttl{font-size:16px}.play{width:64px;height:64px}
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"فيديوهات ويب تونس WEBTN",
+  "url":"https://webtn-dev.github.io/webtn-videos/",
+  "inLanguage":"ar",
+  "publisher":{
+    "@type":"Organization",
+    "name":"منتديات ويب تونس",
+    "url":"https://webtn.ahlamontada.com/",
+    "sameAs":["https://www.youtube.com/@forumwebtn"]
+  },
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://webtn-dev.github.io/webtn-videos/?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
 }
-@media(max-width:390px){#sl{display:none}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</script>
+
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#050d1a;
+  --s1:#0b1930;
+  --s2:#12254a;
+  --blue:#2a7bff;
+  --blue2:#62a8ff;
+  --blue3:#b4d5ff;
+  --cyan:#38e1ff;
+  --text:#f5f9ff;
+  --muted:#93a8c6;
+  --line:rgba(255,255,255,.1);
+  --hh:68px;
+  --vh:100svh;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+html{
+  width:100%;
+  min-height:100%;
+  background:var(--bg);
+  -webkit-text-size-adjust:100%;
+}
+
+body{
+  margin:0;
+  width:100%;
+  height:100vh;
+  height:100dvh;
+  overflow:hidden;
+  color:var(--text);
+  font-family:'Tajawal',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+  background:var(--bg);
+}
+
+button,input{
+  font:inherit;
+}
+
+a,button{
+  -webkit-tap-highlight-color:transparent;
+}
+
+svg{
+  display:block;
+  flex:0 0 auto;
+}
+
+:focus-visible{
+  outline:2px solid var(--cyan);
+  outline-offset:3px;
+}
+
+.sr{
+  position:absolute;
+  width:1px;
+  height:1px;
+  margin:-1px;
+  overflow:hidden;
+  clip:rect(0 0 0 0);
+  white-space:nowrap;
+}
+
+/* الخلفية السينمائية */
+
+.ambient{
+  position:fixed;
+  inset:-10%;
+  z-index:0;
+  background:radial-gradient(ellipse 70% 50% at 50% 0,#1a4d96 0,transparent 70%),var(--bg);
+  pointer-events:none;
+}
+
+.ambient i{
+  position:absolute;
+  inset:0;
+  background-size:cover;
+  background-position:center;
+  filter:blur(70px) saturate(1.5);
+  opacity:0;
+  transform:scale(1.2);
+  transition:opacity .8s,background-image .8s;
+}
+
+.ambient.on i{
+  opacity:.42;
+}
+
+.ambient::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,#050d1acc,#050d1a99 40%,#050d1aee);
+}
+
+/* الشريط العلوي */
+
+.topbar{
+  height:var(--hh);
+  padding:0 clamp(12px,3vw,40px);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  position:relative;
+  z-index:20;
+  background:#050d1a99;
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+}
+
+.topbar::after{
+  content:"";
+  position:absolute;
+  inset:auto 0 -1px;
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--cyan),var(--blue),transparent);
+  opacity:.6;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  color:var(--text);
+  text-decoration:none;
+  min-width:0;
+}
+
+.mark{
+  width:42px;
+  height:42px;
+  display:grid;
+  place-items:center;
+  border-radius:14px;
+  color:#fff;
+  background:linear-gradient(140deg,var(--cyan),var(--blue) 55%,#1148c8);
+  box-shadow:0 8px 24px #2a7bff55,inset 0 1px 0 #fff6;
+}
+
+.bname{
+  font-size:22px;
+  font-weight:900;
+  line-height:1;
+  direction:ltr;
+  white-space:nowrap;
+}
+
+.bname b{
+  color:var(--cyan);
+}
+
+.btag{
+  display:block;
+  margin-top:3px;
+  color:var(--muted);
+  font-size:11.5px;
+  font-weight:500;
+  white-space:nowrap;
+}
+
+.actions{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-width:0;
+}
+
+.sw{
+  position:relative;
+}
+
+.sw svg{
+  position:absolute;
+  right:13px;
+  top:50%;
+  transform:translateY(-50%);
+  color:#7f95b2;
+  pointer-events:none;
+}
+
+.search{
+  width:clamp(140px,22vw,280px);
+  height:42px;
+  padding:0 40px 0 14px;
+  color:#fff;
+  font-size:14px;
+  background:#ffffff10;
+  border:1px solid var(--line);
+  border-radius:13px;
+  outline:none;
+  transition:.2s;
+}
+
+.search::placeholder{
+  color:#7f92ab;
+}
+
+.search:focus{
+  border-color:var(--blue2);
+  background:#ffffff18;
+  box-shadow:0 0 0 3px #2a7bff30;
+}
+
+.btn{
+  min-height:42px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:0 15px;
+  border-radius:13px;
+  color:#fff;
+  font-size:13px;
+  font-weight:800;
+  text-decoration:none;
+  white-space:nowrap;
+  cursor:pointer;
+  border:1px solid transparent;
+  transition:transform .2s,background .2s;
+}
+
+.btn:hover{
+  transform:translateY(-1px);
+}
+
+.btn-sound{
+  background:#2a7bff2b;
+  border-color:#62a8ff80;
+}
+
+.btn-sound:hover{
+  background:#2a7bff48;
+}
+
+.btn-sound.on{
+  background:linear-gradient(135deg,#0fa97a,#13c995);
+  border-color:#46e8b9;
+}
+
+.btn-yt{
+  background:linear-gradient(135deg,#ff3b30,#d71a12);
+  border-color:#ff7d7650;
+  box-shadow:0 6px 20px #e3211940;
+}
+
+/* التخطيط الرئيسي */
+
+.page{
+  position:relative;
+  z-index:1;
+  height:calc(100dvh - var(--hh));
+  min-height:0;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 330px;
+  direction:ltr;
+}
+
+.area{
+  min-width:0;
+  min-height:0;
+  height:100%;
+  overflow-y:scroll;
+  overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;
+  touch-action:pan-y;
+  scroll-snap-type:y mandatory;
+  scroll-behavior:smooth;
+  overscroll-behavior-y:contain;
+  scrollbar-width:none;
+  padding:0 14px;
+}
+
+.area::-webkit-scrollbar{
+  display:none;
+}
+
+.feed{
+  direction:rtl;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  width:100%;
+  max-width:620px;
+  margin:0 auto;
+}
+
+.reel{
+  flex:0 0 calc(100dvh - var(--hh));
+  width:100%;
+  height:calc(100dvh - var(--hh));
+  min-height:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  scroll-snap-align:start;
+  scroll-snap-stop:always;
+  padding:14px 0;
+  direction:ltr;
+}
+
+.stage{
+  position:relative;
+  height:100%;
+  max-height:820px;
+  aspect-ratio:9/16;
+  max-width:100%;
+  overflow:hidden;
+  isolation:isolate;
+  border-radius:26px;
+  background:#02060c;
+  border:1px solid #ffffff1f;
+  box-shadow:0 24px 70px #000a;
+  opacity:.55;
+  transform:scale(.95);
+  transition:opacity .4s,transform .4s,box-shadow .4s;
+}
+
+.reel.act .stage{
+  opacity:1;
+  transform:none;
+  box-shadow:0 28px 90px #000c,0 0 0 1.5px #62a8ffaa,0 0 70px #2a7bff44;
+}
+
+.bg,.poster{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+}
+
+.bg{
+  object-fit:cover;
+  filter:blur(26px) brightness(.55);
+  transform:scale(1.25);
+  z-index:0;
+}
+
+.poster{
+  object-fit:contain;
+  z-index:1;
+}
+
+.shell{
+  position:absolute;
+  inset:0;
+  z-index:2;
+  background:#000;
+}
+
+.shell iframe{
+  width:100%;
+  height:100%;
+  border:0;
+  display:block;
+}
+
+.grad{
+  position:absolute;
+  inset:45% 0 0;
+  z-index:3;
+  pointer-events:none;
+  background:linear-gradient(180deg,transparent,#0006 40%,#000e);
+}
+
+.idx{
+  position:absolute;
+  z-index:5;
+  top:14px;
+  right:14px;
+  padding:5px 12px;
+  border-radius:99px;
+  font-size:12px;
+  font-weight:800;
+  background:#050d1a99;
+  border:1px solid #ffffff22;
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+}
+
+.play{
+  position:absolute;
+  z-index:5;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:78px;
+  height:78px;
+  display:grid;
+  place-items:center;
+  padding:0;
+  border:1px solid #fff9;
+  border-radius:50%;
+  color:#fff;
+  background:linear-gradient(140deg,var(--cyan),var(--blue) 60%,#1148c8);
+  box-shadow:0 10px 36px #000a,0 0 0 9px #2a7bff30;
+  cursor:pointer;
+  transition:transform .2s;
+  animation:pulse 2.2s infinite;
+}
+
+.play svg{
+  margin-left:-3px;
+}
+
+.play:hover{
+  transform:translate(-50%,-50%) scale(1.08);
+}
+
+.reel.go .play{
+  display:none;
+}
+
+@keyframes pulse{
+  0%{box-shadow:0 10px 36px #000a,0 0 0 0 #38e1ff80}
+  70%{box-shadow:0 10px 36px #000a,0 0 0 18px #38e1ff00}
+  100%{box-shadow:0 10px 36px #000a,0 0 0 0 #38e1ff00}
+}
+
+.cap{
+  position:absolute;
+  z-index:4;
+  right:18px;
+  left:78px;
+  bottom:24px;
+  direction:rtl;
+  pointer-events:none;
+  text-shadow:0 2px 12px #000;
+}
+
+.ch{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  margin-bottom:10px;
+  font-size:13px;
+  font-weight:800;
+}
+
+.av{
+  width:34px;
+  height:34px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:linear-gradient(140deg,var(--cyan),var(--blue));
+  border:2px solid #fff;
+}
+
+.ttl{
+  margin:0 0 10px;
+  font-size:18px;
+  line-height:1.6;
+  font-weight:800;
+  display:-webkit-box;
+  -webkit-line-clamp:3;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+
+.meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  font-size:12px;
+}
+
+.chip{
+  padding:4px 10px;
+  border-radius:99px;
+  color:#e6eefb;
+  background:#ffffff1f;
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+}
+
+/* الأزرار الجانبية */
+
+.rail{
+  position:absolute;
+  z-index:6;
+  left:12px;
+  bottom:24px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.rb{
+  width:48px;
+  height:48px;
+  display:grid;
+  place-items:center;
+  padding:0;
+  border-radius:50%;
+  color:#fff;
+  cursor:pointer;
+  background:#050d1a99;
+  border:1px solid #ffffff2a;
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  text-decoration:none;
+  transition:transform .2s,background .2s;
+}
+
+.rb:hover{
+  transform:scale(1.1);
+  background:#2a7bffcc;
+}
+
+.prog{
+  position:absolute;
+  z-index:6;
+  inset:auto 0 0;
+  height:4px;
+  background:#ffffff26;
+}
+
+.prog i{
+  display:block;
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,var(--cyan),var(--blue));
+  transition:width .3s linear;
+}
+
+/* الشريط الجانبي */
+
+.side{
+  direction:rtl;
+  padding:28px 24px;
+  display:flex;
+  flex-direction:column;
+  overflow-y:auto;
+  background:linear-gradient(180deg,#0b1930ee,#070f1fee);
+  border-left:1px solid var(--line);
+}
+
+.side h2{
+  margin:0 0 12px;
+  font-size:25px;
+  line-height:1.45;
+  font-weight:900;
+}
+
+.side p{
+  margin:0 0 22px;
+  color:#b3c3d9;
+  font-size:14px;
+  line-height:2;
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+
+.st{
+  padding:14px;
+  border-radius:15px;
+  background:#ffffff0a;
+  border:1px solid var(--line);
+}
+
+.st span{
+  display:block;
+  color:var(--muted);
+  font-size:12px;
+  margin-bottom:6px;
+}
+
+.st strong{
+  font-size:22px;
+  font-weight:900;
+}
+
+.tip{
+  margin-top:18px;
+  padding:16px;
+  border:1px solid #2a7bff50;
+  border-radius:15px;
+  color:#cfe3ff;
+  background:linear-gradient(140deg,#2a7bff22,#2a7bff08);
+  font-size:13px;
+  line-height:1.9;
+}
+
+.tip b{
+  display:block;
+  color:#fff;
+  margin-bottom:3px;
+}
+
+.sb{
+  margin-top:auto;
+  padding-top:24px;
+  color:#7a8ea8;
+  font-size:12px;
+  line-height:2;
+}
+
+.sb a{
+  color:var(--blue2);
+  text-decoration:none;
+}
+
+.sb a:hover{
+  text-decoration:underline;
+}
+
+/* حالات التحميل والبحث */
+
+.status,.empty{
+  width:100%;
+  padding:70px 20px;
+  text-align:center;
+  color:var(--muted);
+  font-size:15px;
+  line-height:1.9;
+  direction:rtl;
+}
+
+.empty svg{
+  margin:0 auto 14px;
+  color:var(--blue2);
+}
+
+.retry{
+  margin-top:16px;
+  padding:10px 22px;
+  border:1px solid #62a8ff80;
+  border-radius:13px;
+  color:#fff;
+  background:#2a7bff35;
+  font-weight:800;
+  cursor:pointer;
+}
+
+.retry:hover{
+  background:#2a7bff60;
+}
+
+.sk{
+  flex:0 0 calc(100dvh - var(--hh) - 28px);
+  height:calc(100dvh - var(--hh) - 28px);
+  max-height:820px;
+  aspect-ratio:9/16;
+  max-width:100%;
+  margin:14px auto;
+  border-radius:26px;
+  border:1px solid var(--line);
+  background:linear-gradient(110deg,#0b1930 30%,#16305c 50%,#0b1930 70%);
+  background-size:200% 100%;
+  animation:sh 1.4s linear infinite;
+}
+
+.spin{
+  width:38px;
+  height:38px;
+  margin:0 auto 14px;
+  border:3px solid #ffffff22;
+  border-top-color:var(--cyan);
+  border-radius:50%;
+  animation:sp .8s linear infinite;
+}
+
+@keyframes sp{
+  to{transform:rotate(360deg)}
+}
+
+@keyframes sh{
+  to{background-position:-200% 0}
+}
+
+.toast{
+  position:fixed;
+  z-index:50;
+  left:50%;
+  bottom:calc(22px + env(safe-area-inset-bottom));
+  transform:translate(-50%,16px);
+  max-width:calc(100vw - 28px);
+  padding:11px 18px;
+  border:1px solid #62a8ff44;
+  border-radius:13px;
+  color:#fff;
+  background:#10294a;
+  box-shadow:0 12px 35px #0009;
+  font-size:13px;
+  line-height:1.6;
+  text-align:center;
+  opacity:0;
+  pointer-events:none;
+  transition:.25s;
+}
+
+.toast.show{
+  opacity:1;
+  transform:translate(-50%,0);
+}
+
+/* الأجهزة اللوحية */
+
+@media(max-width:900px){
+  .page{
+    display:block;
+    height:calc(100dvh - var(--hh));
+    min-height:0;
+  }
+
+  .side{
+    display:none;
+  }
+
+  .area{
+    width:100%;
+    height:100%;
+    min-height:0;
+    padding:0 8px;
+  }
+}
+
+/* الهواتف */
+
+@media(max-width:620px){
+  :root{
+    --hh:60px;
+  }
+
+  .topbar{
+    padding:0 10px;
+    gap:8px;
+  }
+
+  .mark{
+    width:36px;
+    height:36px;
+    border-radius:11px;
+  }
+
+  .bname{
+    font-size:17px;
+  }
+
+  .btag{
+    display:none;
+  }
+
+  .actions{
+    gap:6px;
+  }
+
+  .search{
+    width:min(30vw,120px);
+    height:38px;
+    padding:0 30px 0 8px;
+    font-size:12px;
+  }
+
+  .sw svg{
+    right:9px;
+  }
+
+  .btn{
+    min-height:38px;
+    padding:0 11px;
+    border-radius:11px;
+    font-size:11px;
+    gap:5px;
+  }
+
+  .btn-yt span{
+    display:none;
+  }
+
+  .page{
+    display:block;
+    width:100%;
+    height:calc(100dvh - var(--hh));
+    min-height:0;
+  }
+
+  .area{
+    width:100%;
+    height:100%;
+    min-height:0;
+    padding:0;
+    overflow-y:scroll;
+    overflow-x:hidden;
+    -webkit-overflow-scrolling:touch;
+    touch-action:pan-y;
+    scroll-snap-type:y mandatory;
+    scroll-behavior:smooth;
+  }
+
+  .feed{
+    width:100%;
+    max-width:none;
+  }
+
+  .reel{
+    flex:0 0 calc(100dvh - var(--hh));
+    width:100%;
+    height:calc(100dvh - var(--hh));
+    padding:0;
+  }
+
+  .stage,.sk{
+    max-height:none;
+    width:100%;
+    height:calc(100dvh - var(--hh));
+    aspect-ratio:auto;
+    border-radius:0;
+    border:0;
+    opacity:1;
+    transform:none;
+    box-shadow:none;
+    margin:0;
+  }
+
+  .reel.act .stage{
+    box-shadow:none;
+  }
+
+  .cap{
+    right:14px;
+    left:70px;
+    bottom:calc(22px + env(safe-area-inset-bottom));
+  }
+
+  .rail{
+    left:10px;
+    bottom:calc(22px + env(safe-area-inset-bottom));
+  }
+
+  .prog{
+    bottom:env(safe-area-inset-bottom);
+  }
+
+  .ttl{
+    font-size:16px;
+  }
+
+  .play{
+    width:64px;
+    height:64px;
+  }
+}
+
+@media(max-width:390px){
+  #sl{
+    display:none;
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+  }
+}
 </style>
 </head>
+
 <body>
-<div class="ambient" id="amb" aria-hidden="true"><i id="ambi"></i></div>
+
+<div class="ambient" id="amb" aria-hidden="true">
+  <i id="ambi"></i>
+</div>
+
 <header class="topbar">
   <a class="brand" href="./" aria-label="WEBTN Videos - الصفحة الرئيسية">
-    <span class="mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></span>
-    <span><span class="bname">WEBTN <b>Videos</b></span><span class="btag">مساحتك لمشاهدة محتوى ويب تونس</span></span>
+    <span class="mark" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/>
+      </svg>
+    </span>
+
+    <span>
+      <span class="bname">WEBTN <b>Videos</b></span>
+      <span class="btag">مساحتك لمشاهدة محتوى ويب تونس</span>
+    </span>
   </a>
+
   <div class="actions">
-    <label class="sw"><span class="sr">البحث عن فيديو</span>
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <label class="sw">
+      <span class="sr">البحث عن فيديو</span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"/>
+        <path d="m20 20-3.5-3.5"/>
+      </svg>
       <input class="search" id="search" type="search" placeholder="ابحث عن فيديو..." autocomplete="off" enterkeyhint="search">
     </label>
-    <button class="btn btn-sound" id="sound" type="button" aria-pressed="false"><span id="si" aria-hidden="true"></span><span id="sl">تفعيل الصوت</span></button>
+
+    <button class="btn btn-sound" id="sound" type="button" aria-pressed="false">
+      <span id="si" aria-hidden="true"></span>
+      <span id="sl">تفعيل الصوت</span>
+    </button>
+
     <a class="btn btn-yt" href="https://www.youtube.com/@forumwebtn" target="_blank" rel="noopener" aria-label="قناة WEBTN على يوتيوب">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.3 5 12 5 12 5s-6.3 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2C2 8.76 2 12 2 12s0 3.24.4 4.8a2.5 2.5 0 0 0 1.76 1.77C5.7 19 12 19 12 19s6.3 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77C22 15.24 22 12 22 12s0-3.24-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg><span>قناة يوتيوب</span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.3 5 12 5 12 5s-6.3 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2C2 8.76 2 12 2 12s0 3.24.4 4.8a2.5 2.5 0 0 0 1.76 1.77C5.7 19 12 19 12 19s6.3 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77C22 15.24 22 12 22 12s0-3.24-.4-4.8zM10 15V9l5.2 3L10 15z"/>
+      </svg>
+      <span>قناة يوتيوب</span>
     </a>
   </div>
 </header>
@@ -141,170 +963,571 @@ button,input{font:inherit}a,button{-webkit-tap-highlight-color:transparent}svg{d
 <div class="page">
   <main class="area" id="area">
     <h1 class="sr">فيديوهات منتديات ويب تونس WEBTN</h1>
+
     <section class="feed" id="feed" aria-live="polite" aria-label="قائمة الفيديوهات">
       <div class="sk" aria-hidden="true"></div>
     </section>
-    <noscript><p class="status">يتطلب عرض الفيديوهات تفعيل جافاسكربت. شاهدها مباشرة على <a href="https://www.youtube.com/@forumwebtn" style="color:#62a8ff">قناة يوتيوب</a>.</p></noscript>
+
+    <noscript>
+      <p class="status">
+        يتطلب عرض الفيديوهات تفعيل جافاسكربت.
+        شاهدها مباشرة على
+        <a href="https://www.youtube.com/@forumwebtn" style="color:#62a8ff">قناة يوتيوب</a>.
+      </p>
+    </noscript>
   </main>
+
   <aside class="side" aria-label="معلومات المنصة">
     <h2>محتوى ويب تونس،<br>بطريقة أقرب إليك.</h2>
-    <p>تابع أحدث فيديوهات منتديات ويب تونس في تجربة مشاهدة عمودية متواصلة. مرّر للأسفل للانتقال إلى المقطع التالي.</p>
-    <div class="stats"><div class="st"><span>الفيديوهات</span><strong id="cnt">—</strong></div><div class="st"><span>المصدر</span><strong style="font-size:17px">YouTube</strong></div></div>
-    <div class="tip"><b>نصيحة للمشاهدة</b>استخدم الأسهم ↑ ↓ أو التمرير للتنقل بين المقاطع. فعّل الصوت مرة واحدة ليبقى اختيارك أثناء التنقل.</div>
-    <div class="sb">جميع الفيديوهات من قناة WEBTN الرسمية.<br><a href="https://webtn.ahlamontada.com/" target="_blank" rel="noopener">العودة إلى منتديات ويب تونس ↗</a></div>
+
+    <p>
+      تابع أحدث فيديوهات منتديات ويب تونس في تجربة مشاهدة عمودية متواصلة.
+      مرّر للأسفل للانتقال إلى المقطع التالي.
+    </p>
+
+    <div class="stats">
+      <div class="st">
+        <span>الفيديوهات</span>
+        <strong id="cnt">—</strong>
+      </div>
+
+      <div class="st">
+        <span>المصدر</span>
+        <strong style="font-size:17px">YouTube</strong>
+      </div>
+    </div>
+
+    <div class="tip">
+      <b>نصيحة للمشاهدة</b>
+      استخدم الأسهم ↑ ↓ أو التمرير للتنقل بين المقاطع.
+      فعّل الصوت مرة واحدة ليبقى اختيارك أثناء التنقل.
+    </div>
+
+    <div class="sb">
+      جميع الفيديوهات من قناة WEBTN الرسمية.<br>
+      <a href="https://webtn.ahlamontada.com/" target="_blank" rel="noopener">العودة إلى منتديات ويب تونس ↗</a>
+    </div>
   </aside>
 </div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 const DATA_URL='https://raw.githubusercontent.com/webtn-dev/webtn-videos/main/public/videos.json';
 const YT_API='https://www.youtube.com/iframe_api';
+
 const $=id=>document.getElementById(id);
-const feed=$('feed'),area=$('area'),search=$('search'),cnt=$('cnt'),soundBtn=$('sound'),sl=$('sl'),si=$('si'),toast=$('toast'),amb=$('amb'),ambi=$('ambi');
+
+const feed=$('feed');
+const area=$('area');
+const search=$('search');
+const cnt=$('cnt');
+const soundBtn=$('sound');
+const sl=$('sl');
+const si=$('si');
+const toast=$('toast');
+const amb=$('amb');
+const ambi=$('ambi');
+
 const IC={
-play:'<svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>',
-on:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>',
-off:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="m22 9-6 6m0-6 6 6"/></svg>',
-yt:'<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.3 5 12 5 12 5s-6.3 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2C2 8.76 2 12 2 12s0 3.24.4 4.8a2.5 2.5 0 0 0 1.76 1.77C5.7 19 12 19 12 19s6.3 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77C22 15.24 22 12 22 12s0-3.24-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg>',
-share:'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>',
-link:'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>',
-empty:'<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'};
-let all=[],obs=null,yt=null,ytReady=false,pReady=false,card=null,vid='',audio=false,tt=null,pt=null;
-try{audio=localStorage.getItem('webtn-video-audio')==='on'}catch(_){}
-const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  play:'<svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>',
+
+  on:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>',
+
+  off:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="m22 9-6 6m0-6 6 6"/></svg>',
+
+  yt:'<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.3 5 12 5 12 5s-6.3 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2C2 8.76 2 12 2 12s0 3.24.4 4.8a2.5 2.5 0 0 0 1.76 1.77C5.7 19 12 19 12 19s6.3 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77C22 15.24 22 12 22 12s0-3.24-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg>',
+
+  share:'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>',
+
+  link:'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>',
+
+  empty:'<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'
+};
+
+let all=[];
+let obs=null;
+let yt=null;
+let ytReady=false;
+let pReady=false;
+let card=null;
+let vid='';
+let audio=false;
+let tt=null;
+let pt=null;
+
+try{
+  audio=localStorage.getItem('webtn-video-audio')==='on';
+}catch(_){}
+
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({
+  '&':'&amp;',
+  '<':'&lt;',
+  '>':'&gt;',
+  '"':'&quot;',
+  "'":'&#39;'
+}[c]));
+
 const fmtN=v=>Number(v||0).toLocaleString('ar');
-const fmtD=v=>{if(!v)return'';const d=new Date(v);return isNaN(d)?'':d.toLocaleDateString('ar',{year:'numeric',month:'short',day:'numeric'})};
-function say(m){toast.textContent=m;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),2600)}
-function upSound(){soundBtn.classList.toggle('on',audio);soundBtn.setAttribute('aria-pressed',String(audio));soundBtn.title=audio?'إيقاف الصوت':'تفعيل الصوت';si.innerHTML=audio?IC.on:IC.off;sl.textContent=audio?'الصوت مفعّل':'تفعيل الصوت'}
+
+const fmtD=v=>{
+  if(!v)return'';
+  const d=new Date(v);
+  return isNaN(d)?'':d.toLocaleDateString('ar',{
+    year:'numeric',
+    month:'short',
+    day:'numeric'
+  });
+};
+
+function say(m){
+  toast.textContent=m;
+  toast.classList.add('show');
+  clearTimeout(tt);
+  tt=setTimeout(()=>toast.classList.remove('show'),2600);
+}
+
+function upSound(){
+  soundBtn.classList.toggle('on',audio);
+  soundBtn.setAttribute('aria-pressed',String(audio));
+  soundBtn.title=audio?'إيقاف الصوت':'تفعيل الصوت';
+  si.innerHTML=audio?IC.on:IC.off;
+  sl.textContent=audio?'الصوت مفعّل':'تفعيل الصوت';
+}
+
 upSound();
 
+/* تحميل مشغل YouTube */
+
 function loadYT(){
-  if(window.YT&&window.YT.Player){ytReady=true;if(card)mk(card);return}
+  if(window.YT&&window.YT.Player){
+    ytReady=true;
+    if(card)mk(card);
+    return;
+  }
+
   if(document.querySelector('script[src="'+YT_API+'"]'))return;
-  const s=document.createElement('script');s.src=YT_API;s.async=true;
-  s.onerror=()=>say('تعذر تحميل مشغّل YouTube. تحقق من الاتصال ثم حدّث الصفحة.');
+
+  const s=document.createElement('script');
+  s.src=YT_API;
+  s.async=true;
+
+  s.onerror=()=>{
+    say('تعذر تحميل مشغّل YouTube. تحقق من الاتصال ثم حدّث الصفحة.');
+  };
+
   document.head.appendChild(s);
 }
-window.onYouTubeIframeAPIReady=()=>{ytReady=true;if(card)mk(card)};
 
-function stopProg(){clearInterval(pt);pt=null}
-function startProg(c){stopProg();const bar=c.querySelector('.prog i');pt=setInterval(()=>{try{const d=yt.getDuration();if(d>0&&bar)bar.style.width=(yt.getCurrentTime()/d*100)+'%'}catch(_){}},400)}
+window.onYouTubeIframeAPIReady=()=>{
+  ytReady=true;
+  if(card)mk(card);
+};
+
+/* شريط تقدم الفيديو */
+
+function stopProg(){
+  clearInterval(pt);
+  pt=null;
+}
+
+function startProg(c){
+  stopProg();
+
+  const bar=c.querySelector('.prog i');
+
+  pt=setInterval(()=>{
+    try{
+      const d=yt.getDuration();
+
+      if(d>0&&bar){
+        bar.style.width=(yt.getCurrentTime()/d*100)+'%';
+      }
+    }catch(_){}
+  },400);
+}
+
+/* إيقاف المشغل الحالي */
+
 function kill(){
   stopProg();
-  if(yt){try{yt.destroy()}catch(_){}}
-  yt=null;pReady=false;
+
+  if(yt){
+    try{
+      yt.destroy();
+    }catch(_){}
+  }
+
+  yt=null;
+  pReady=false;
+
   document.querySelector('.shell')?.remove();
 }
+
+/* إنشاء مشغل الفيديو */
+
 function mk(c){
   if(!c||!ytReady||!window.YT||!window.YT.Player)return;
-  const id=c.dataset.videoId;if(!id)return;
-  if(yt&&vid===id){if(pReady){audio?yt.unMute():yt.mute();yt.playVideo()}return}
-  kill();card=c;vid=id;
-  const stage=c.querySelector('.stage'),shell=document.createElement('div');
+
+  const id=c.dataset.videoId;
+
+  if(!id)return;
+
+  if(yt&&vid===id){
+    if(pReady){
+      audio?yt.unMute():yt.mute();
+      yt.playVideo();
+    }
+    return;
+  }
+
+  kill();
+
+  card=c;
+  vid=id;
+
+  const stage=c.querySelector('.stage');
+  const shell=document.createElement('div');
+
   shell.className='shell';
-  const mount=document.createElement('div');mount.id='webtn-yt';shell.appendChild(mount);
+
+  const mount=document.createElement('div');
+  mount.id='webtn-yt';
+
+  shell.appendChild(mount);
+
   const poster=stage.querySelector('.poster');
+
   stage.insertBefore(shell,poster?poster.nextSibling:stage.firstChild);
-  yt=new YT.Player(mount,{width:'100%',height:'100%',videoId:id,
-    playerVars:{autoplay:1,controls:1,playsinline:1,rel:0,enablejsapi:1,origin:location.origin,modestbranding:1,mute:audio?0:1},
+
+  yt=new YT.Player(mount,{
+    width:'100%',
+    height:'100%',
+    videoId:id,
+
+    playerVars:{
+      autoplay:1,
+      controls:1,
+      playsinline:1,
+      rel:0,
+      enablejsapi:1,
+      origin:location.origin,
+      modestbranding:1,
+      mute:audio?0:1
+    },
+
     events:{
-      onReady:e=>{if(card!==c)return;pReady=true;e.target.setVolume(100);audio?e.target.unMute():e.target.mute();e.target.playVideo()},
+      onReady:e=>{
+        if(card!==c)return;
+
+        pReady=true;
+        e.target.setVolume(100);
+
+        audio?e.target.unMute():e.target.mute();
+
+        e.target.playVideo();
+      },
+
       onStateChange:e=>{
         if(card!==c)return;
-        if(e.data===YT.PlayerState.PLAYING){c.classList.add('go');startProg(c)}
-        if(e.data===YT.PlayerState.PAUSED||e.data===YT.PlayerState.ENDED){c.classList.remove('go');stopProg()}
+
+        if(e.data===YT.PlayerState.PLAYING){
+          c.classList.add('go');
+          startProg(c);
+        }
+
+        if(
+          e.data===YT.PlayerState.PAUSED||
+          e.data===YT.PlayerState.ENDED
+        ){
+          c.classList.remove('go');
+          stopProg();
+        }
       },
-      onError:()=>{if(card!==c)return;c.classList.remove('go');kill();vid='';say('تعذر تشغيل هذا الفيديو. اضغط زر التشغيل أو شاهده على YouTube.')}
-    }});
+
+      onError:()=>{
+        if(card!==c)return;
+
+        c.classList.remove('go');
+        kill();
+        vid='';
+
+        say('تعذر تشغيل هذا الفيديو. اضغط زر التشغيل أو شاهده على YouTube.');
+      }
+    }
+  });
 }
+
+/* خلفية الفيديو الحالي */
+
 function setAmbient(c){
   const img=c.querySelector('.poster');
-  if(!img||!img.src){amb.classList.remove('on');return}
-  ambi.style.backgroundImage='url("'+img.src.replace(/"/g,'%22')+'")';amb.classList.add('on');
+
+  if(!img||!img.src){
+    amb.classList.remove('on');
+    return;
+  }
+
+  ambi.style.backgroundImage='url("'+img.src.replace(/"/g,'%22')+'")';
+  amb.classList.add('on');
 }
+
+/* تشغيل الفيديو النشط */
+
 function play(c){
-  if(!c)return;const id=c.dataset.videoId;if(!id)return;
-  if(card!==c){if(card)card.classList.remove('go','act');card=c;vid='';kill()}
-  c.classList.add('act');setAmbient(c);
-  try{history.replaceState(null,'','#'+encodeURIComponent(id))}catch(_){}
-  if(!ytReady||!window.YT||!window.YT.Player){loadYT();return}
+  if(!c)return;
+
+  const id=c.dataset.videoId;
+
+  if(!id)return;
+
+  if(card!==c){
+    if(card)card.classList.remove('go','act');
+
+    card=c;
+    vid='';
+    kill();
+  }
+
+  c.classList.add('act');
+  setAmbient(c);
+
+  try{
+    history.replaceState(null,'','#'+encodeURIComponent(id));
+  }catch(_){}
+
+  if(!ytReady||!window.YT||!window.YT.Player){
+    loadYT();
+    return;
+  }
+
   mk(c);
 }
+
+/* إيقاف الفيديو */
+
 function pause(c){
   if(c&&card!==c)return;
-  if(pReady&&yt)yt.pauseVideo();
-  if(card)card.classList.remove('go');
+
+  if(pReady&&yt){
+    yt.pauseVideo();
+  }
+
+  if(card){
+    card.classList.remove('go');
+  }
+
   stopProg();
 }
+
+/* مراقبة الفيديوهات أثناء التمرير */
+
 function observe(){
-  if(obs)obs.disconnect();
-  obs=new IntersectionObserver(es=>es.forEach(e=>{
-    const c=e.target;
-    if(e.isIntersecting&&e.intersectionRatio>=.68)play(c);
-    else if(card===c)pause(c);
-  }),{root:area,threshold:[0,.35,.68,1]});
-  feed.querySelectorAll('.reel').forEach(c=>obs.observe(c));
+  if(obs){
+    obs.disconnect();
+  }
+
+  obs=new IntersectionObserver(es=>{
+    es.forEach(e=>{
+      const c=e.target;
+
+      if(e.isIntersecting&&e.intersectionRatio>=.68){
+        play(c);
+      }else if(card===c){
+        pause(c);
+      }
+    });
+  },{
+    root:area,
+    threshold:[0,.35,.68,1]
+  });
+
+  feed.querySelectorAll('.reel').forEach(c=>{
+    obs.observe(c);
+  });
 }
+
+/* التحكم بالصوت */
+
 soundBtn.addEventListener('click',()=>{
   audio=!audio;
-  try{localStorage.setItem('webtn-video-audio',audio?'on':'off')}catch(_){}
+
+  try{
+    localStorage.setItem('webtn-video-audio',audio?'on':'off');
+  }catch(_){}
+
   upSound();
+
   if(audio){
-    if(card){if(pReady&&yt){yt.unMute();yt.setVolume(100);yt.playVideo()}else if(ytReady)mk(card)}
+    if(card){
+      if(pReady&&yt){
+        yt.unMute();
+        yt.setVolume(100);
+        yt.playVideo();
+      }else if(ytReady){
+        mk(card);
+      }
+    }
+
     say('تم تفعيل الصوت للمقاطع التالية أيضاً.');
-  }else if(pReady&&yt){yt.mute();say('تم كتم صوت الفيديوهات.')}
+  }else if(pReady&&yt){
+    yt.mute();
+    say('تم كتم صوت الفيديوهات.');
+  }
 });
 
-function shareUrl(id){return location.origin+location.pathname+'#'+encodeURIComponent(id)}
+/* مشاركة ونسخ الرابط */
+
+function shareUrl(id){
+  return location.origin+location.pathname+'#'+encodeURIComponent(id);
+}
+
 async function copy(t){
-  try{await navigator.clipboard.writeText(t);return true}catch(_){
-    const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();
-    let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();return ok;
+  try{
+    await navigator.clipboard.writeText(t);
+    return true;
+  }catch(_){
+    const a=document.createElement('textarea');
+
+    a.value=t;
+    a.style.cssText='position:fixed;opacity:0';
+
+    document.body.appendChild(a);
+    a.select();
+
+    let ok=false;
+
+    try{
+      ok=document.execCommand('copy');
+    }catch(_){}
+
+    a.remove();
+
+    return ok;
   }
 }
+
 feed.addEventListener('click',async e=>{
   const p=e.target.closest('.play');
-  if(p){play(p.closest('.reel'));if(!audio)say('لتشغيل الصوت اضغط زر «تفعيل الصوت» أعلى الصفحة.');return}
-  const b=e.target.closest('[data-act]');if(!b)return;
-  const c=b.closest('.reel'),id=c.dataset.videoId,t=c.querySelector('.ttl')?.textContent||'';
+
+  if(p){
+    play(p.closest('.reel'));
+
+    if(!audio){
+      say('لتشغيل الصوت اضغط زر «تفعيل الصوت» أعلى الصفحة.');
+    }
+
+    return;
+  }
+
+  const b=e.target.closest('[data-act]');
+
+  if(!b)return;
+
+  const c=b.closest('.reel');
+  const id=c.dataset.videoId;
+  const t=c.querySelector('.ttl')?.textContent||'';
+
   if(b.dataset.act==='share'){
-    if(navigator.share){try{await navigator.share({title:t,text:t,url:shareUrl(id)})}catch(_){}}
-    else say((await copy(shareUrl(id)))?'تم نسخ رابط الفيديو.':'تعذر نسخ الرابط.');
+    if(navigator.share){
+      try{
+        await navigator.share({
+          title:t,
+          text:t,
+          url:shareUrl(id)
+        });
+      }catch(_){}
+    }else{
+      say((await copy(shareUrl(id)))?'تم نسخ رابط الفيديو.':'تعذر نسخ الرابط.');
+    }
   }else if(b.dataset.act==='copy'){
     say((await copy(shareUrl(id)))?'تم نسخ رابط الفيديو.':'تعذر نسخ الرابط.');
   }
 });
 
+/* بيانات الفيديوهات المنظمة لمحركات البحث */
+
 function jsonld(items){
   document.getElementById('ld-videos')?.remove();
+
   if(!items.length)return;
-  const list=items.slice(0,50).map((v,i)=>({'@type':'ListItem',position:i+1,item:{
-    '@type':'VideoObject',name:v.title||'فيديو من WEBTN',
-    description:(v.description||v.title||'فيديو من منتديات ويب تونس').slice(0,300),
-    thumbnailUrl:v.thumbnail||('https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg'),
-    uploadDate:v.publishedAt||undefined,
-    embedUrl:'https://www.youtube.com/embed/'+v.id,
-    contentUrl:'https://www.youtube.com/watch?v='+v.id,
-    inLanguage:'ar',
-    interactionStatistic:{'@type':'InteractionCounter',interactionType:{'@type':'WatchAction'},userInteractionCount:Number(v.viewCount||0)}}}));
-  const s=document.createElement('script');s.type='application/ld+json';s.id='ld-videos';
-  s.textContent=JSON.stringify({'@context':'https://schema.org','@type':'ItemList',itemListElement:list}).replace(/</g,'\\u003c');
+
+  const list=items.slice(0,50).map((v,i)=>({
+    '@type':'ListItem',
+    position:i+1,
+    item:{
+      '@type':'VideoObject',
+      name:v.title||'فيديو من WEBTN',
+      description:(v.description||v.title||'فيديو من منتديات ويب تونس').slice(0,300),
+      thumbnailUrl:v.thumbnail||('https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg'),
+      uploadDate:v.publishedAt||undefined,
+      embedUrl:'https://www.youtube.com/embed/'+v.id,
+      contentUrl:'https://www.youtube.com/watch?v='+v.id,
+      inLanguage:'ar',
+      interactionStatistic:{
+        '@type':'InteractionCounter',
+        interactionType:{
+          '@type':'WatchAction'
+        },
+        userInteractionCount:Number(v.viewCount||0)
+      }
+    }
+  }));
+
+  const s=document.createElement('script');
+
+  s.type='application/ld+json';
+  s.id='ld-videos';
+
+  s.textContent=JSON.stringify({
+    '@context':'https://schema.org',
+    '@type':'ItemList',
+    itemListElement:list
+  }).replace(/</g,'\\u003c');
+
   document.head.appendChild(s);
 }
 
+/* عرض قائمة الفيديوهات */
+
 function render(items){
-  if(obs)obs.disconnect();
-  card=null;vid='';kill();amb.classList.remove('on');
+  if(obs){
+    obs.disconnect();
+  }
+
+  card=null;
+  vid='';
+
+  kill();
+
+  amb.classList.remove('on');
+
   if(!items.length){
     feed.innerHTML='<div class="empty">'+IC.empty+'لا توجد فيديوهات مطابقة لبحثك.<br>جرّب كلمات أخرى أو امسح خانة البحث.</div>';
-    cnt.textContent='0';return;
+
+    cnt.textContent='0';
+
+    return;
   }
+
   cnt.textContent=items.length.toLocaleString('ar');
+
   const total=items.length.toLocaleString('ar');
+
   feed.innerHTML=items.map((v,i)=>{
-    const raw=String(v.id||''),id=esc(raw),title=esc(v.title||'فيديو من WEBTN');
-    const th=esc(v.thumbnail||(raw?'https://i.ytimg.com/vi/'+encodeURIComponent(raw)+'/hqdefault.jpg':''));
-    const d=fmtD(v.publishedAt),yu='https://www.youtube.com/watch?v='+encodeURIComponent(raw);
+    const raw=String(v.id||'');
+    const id=esc(raw);
+    const title=esc(v.title||'فيديو من WEBTN');
+
+    const th=esc(
+      v.thumbnail||
+      (raw?'https://i.ytimg.com/vi/'+encodeURIComponent(raw)+'/hqdefault.jpg':'')
+    );
+
+    const d=fmtD(v.publishedAt);
+
+    const yu='https://www.youtube.com/watch?v='+encodeURIComponent(raw);
+
     return `<article class="reel" data-video-id="${id}" itemscope itemtype="https://schema.org/VideoObject">
 <div class="stage">
 <img class="bg" src="${th}" alt="" aria-hidden="true" loading="lazy" decoding="async">
@@ -312,60 +1535,148 @@ function render(items){
 <div class="grad"></div>
 <span class="idx">${(i+1).toLocaleString('ar')} / ${total}</span>
 <button class="play" type="button" aria-label="تشغيل: ${title}">${IC.play}</button>
+
 <div class="cap">
-<div class="ch"><span class="av" aria-hidden="true">${IC.yt}</span><span>WEBTN | ويب تونس</span></div>
-<h2 class="ttl" itemprop="name">${title}</h2>
-<div class="meta">${d?'<span class="chip">'+d+'</span>':''}<span class="chip">${fmtN(v.viewCount)} مشاهدة</span></div>
+<div class="ch">
+<span class="av" aria-hidden="true">${IC.yt}</span>
+<span>WEBTN | ويب تونس</span>
 </div>
+
+<h2 class="ttl" itemprop="name">${title}</h2>
+
+<div class="meta">
+${d?'<span class="chip">'+d+'</span>':''}
+<span class="chip">${fmtN(v.viewCount)} مشاهدة</span>
+</div>
+</div>
+
 <div class="rail">
 <button class="rb" type="button" data-act="share" aria-label="مشاركة الفيديو" title="مشاركة">${IC.share}</button>
 <button class="rb" type="button" data-act="copy" aria-label="نسخ الرابط" title="نسخ الرابط">${IC.link}</button>
 <a class="rb" href="${yu}" target="_blank" rel="noopener" aria-label="مشاهدة على YouTube" title="مشاهدة على YouTube">${IC.yt}</a>
 </div>
+
 <div class="prog" aria-hidden="true"><i></i></div>
 </div>
+
 <meta itemprop="embedUrl" content="https://www.youtube.com/embed/${id}">
 <meta itemprop="uploadDate" content="${esc(v.publishedAt||'')}">
 <meta itemprop="description" content="${esc((v.description||v.title||'').slice(0,200))}">
 </article>`;
   }).join('');
-  observe();loadYT();jsonld(items);
+
+  observe();
+  loadYT();
+  jsonld(items);
+
   const h=decodeURIComponent((location.hash||'').slice(1));
-  if(h){const t=[...feed.querySelectorAll('.reel')].find(r=>r.dataset.videoId===h);if(t)requestAnimationFrame(()=>t.scrollIntoView({block:'start'}))}
+
+  if(h){
+    const t=[...feed.querySelectorAll('.reel')].find(r=>r.dataset.videoId===h);
+
+    if(t){
+      requestAnimationFrame(()=>{
+        area.scrollTo({
+          top:t.offsetTop,
+          behavior:'auto'
+        });
+      });
+    }
+  }
 }
+
+/* تحميل بيانات الفيديوهات */
 
 async function load(){
   feed.innerHTML='<div class="sk" aria-hidden="true"></div>';
+
   try{
     const r=await fetch(DATA_URL,{cache:'no-store'});
-    if(!r.ok)throw new Error('HTTP '+r.status);
+
+    if(!r.ok){
+      throw new Error('HTTP '+r.status);
+    }
+
     const d=await r.json();
+
     all=Array.isArray(d.videos)?d.videos:[];
+
     const q=new URLSearchParams(location.search).get('q');
-    if(q){search.value=q;filter()}else render(all);
+
+    if(q){
+      search.value=q;
+      filter();
+    }else{
+      render(all);
+    }
+
   }catch(err){
     console.error('WEBTN Videos:',err);
+
     feed.innerHTML='<div class="empty">تعذر تحميل الفيديوهات حالياً.<br>تحقق من اتصالك بالإنترنت ثم أعد المحاولة.<br><button class="retry" id="retry" type="button">إعادة المحاولة</button></div>';
-    $('retry')?.addEventListener('click',load);cnt.textContent='—';
+
+    $('retry')?.addEventListener('click',load);
+
+    cnt.textContent='—';
   }
 }
+
+/* البحث */
+
 let st=null;
+
 function filter(){
   const q=search.value.trim().toLocaleLowerCase();
-  render(all.filter(v=>String(v.title||'').toLocaleLowerCase().includes(q)||String(v.description||'').toLocaleLowerCase().includes(q)));
+
+  render(all.filter(v=>
+    String(v.title||'').toLocaleLowerCase().includes(q)||
+    String(v.description||'').toLocaleLowerCase().includes(q)
+  ));
+
   area.scrollTop=0;
 }
-search.addEventListener('input',()=>{clearTimeout(st);st=setTimeout(filter,180)});
+
+search.addEventListener('input',()=>{
+  clearTimeout(st);
+  st=setTimeout(filter,180);
+});
+
+/* التنقل بالأسهم */
 
 document.addEventListener('keydown',e=>{
   if(e.target.matches('input,textarea')||e.ctrlKey||e.metaKey||e.altKey)return;
-  const k=e.key;if(k!=='ArrowDown'&&k!=='ArrowUp')return;
-  const list=[...feed.querySelectorAll('.reel')],i=list.indexOf(card);
+
+  const k=e.key;
+
+  if(k!=='ArrowDown'&&k!=='ArrowUp')return;
+
+  const list=[...feed.querySelectorAll('.reel')];
+  const i=list.indexOf(card);
+
   const n=list[k==='ArrowDown'?i+1:i-1];
-  if(n){e.preventDefault();n.scrollIntoView({behavior:'smooth',block:'start'})}
+
+  if(n){
+    e.preventDefault();
+
+    n.scrollIntoView({
+      behavior:'smooth',
+      block:'start'
+    });
+  }
 });
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&ytReady&&yt&&pReady)yt.pauseVideo()});
+
+/* إيقاف الفيديو عند مغادرة الصفحة */
+
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden&&ytReady&&yt&&pReady){
+    yt.pauseVideo();
+  }
+});
+
+/* بدء التشغيل */
+
 load();
 </script>
+
 </body>
 </html>
