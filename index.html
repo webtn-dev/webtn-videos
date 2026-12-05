@@ -223,6 +223,7 @@
     let observer = null;
     let ytPlayer = null;
     let ytReady = false;
+    let playerReady = false;
     let activeCard = null;
     let activeVideoId = '';
     let audioEnabled = false;
@@ -257,67 +258,117 @@
       soundLabel.textContent = audioEnabled ? 'الصوت مفعّل' : 'تفعيل الصوت';
     }
     function loadYouTubeAPI() {
-      if (window.YT && window.YT.Player) { createYouTubePlayer(); return; }
+      if (window.YT && window.YT.Player) {
+        ytReady = true;
+        if (activeCard) createPlayerForCard(activeCard);
+        return;
+      }
       if (document.querySelector('script[src="' + YT_API_URL + '"]')) return;
       const script = document.createElement('script');
       script.src = YT_API_URL;
+      script.async = true;
+      script.onerror = () => showToast('تعذر تحميل مشغّل YouTube. تحقق من الاتصال ثم حدّث الصفحة.');
       document.head.appendChild(script);
     }
-    window.onYouTubeIframeAPIReady = createYouTubePlayer;
+    window.onYouTubeIframeAPIReady = () => {
+      ytReady = true;
+      if (activeCard) createPlayerForCard(activeCard);
+    };
 
-    function createYouTubePlayer() {
-      if (ytPlayer || !window.YT || !window.YT.Player) return;
-      const firstStage = feed.querySelector('.reel-stage');
-      if (!firstStage) return;
+    function destroyCurrentPlayer() {
+      if (ytPlayer) {
+        try { ytPlayer.destroy(); } catch (_) {}
+      }
+      ytPlayer = null;
+      playerReady = false;
+      document.querySelector('.reel-player-shell')?.remove();
+    }
+
+    function createPlayerForCard(card) {
+      if (!card || !ytReady || !window.YT || !window.YT.Player) return;
+      const id = card.dataset.videoId;
+      if (!id) return;
+      if (ytPlayer && activeVideoId === id) {
+        if (playerReady) {
+          if (audioEnabled) ytPlayer.unMute(); else ytPlayer.mute();
+          ytPlayer.playVideo();
+        }
+        return;
+      }
+
+      destroyCurrentPlayer();
+      activeCard = card;
+      activeVideoId = id;
+      const stage = card.querySelector('.reel-stage');
       const shell = document.createElement('div');
       shell.className = 'reel-player-shell';
       const mount = document.createElement('div');
       mount.id = 'webtn-youtube-player';
       shell.appendChild(mount);
-      firstStage.insertBefore(shell, firstStage.querySelector('.reel-poster')?.nextSibling || null);
-      ytPlayer = new YT.Player('webtn-youtube-player', {
-        width: '100%', height: '100%',
-        playerVars: { autoplay: 0, controls: 1, playsinline: 1, rel: 0, enablejsapi: 1, origin: location.origin, modestbranding: 1 },
+      const poster = stage.querySelector('.reel-poster');
+      stage.insertBefore(shell, poster ? poster.nextSibling : stage.firstChild);
+
+      ytPlayer = new YT.Player(mount, {
+        width: '100%',
+        height: '100%',
+        videoId: id,
+        playerVars: {
+          autoplay: 1,
+          controls: 1,
+          playsinline: 1,
+          rel: 0,
+          enablejsapi: 1,
+          origin: location.origin,
+          modestbranding: 1,
+          mute: audioEnabled ? 0 : 1
+        },
         events: {
-          onReady: () => {
-            ytReady = true;
-            if (activeCard) playCard(activeCard);
+          onReady: event => {
+            if (activeCard !== card) return;
+            playerReady = true;
+            event.target.setVolume(100);
+            if (audioEnabled) event.target.unMute(); else event.target.mute();
+            event.target.playVideo();
           },
           onStateChange: event => {
-            if (event.data === YT.PlayerState.PLAYING && activeCard) activeCard.classList.add('is-playing');
+            if (activeCard !== card) return;
+            if (event.data === YT.PlayerState.PLAYING) card.classList.add('is-playing');
+            if (event.data === YT.PlayerState.ENDED || event.data === YT.PlayerState.PAUSED) card.classList.remove('is-playing');
           },
-          onError: () => showToast('تعذر تشغيل هذا الفيديو. حاول فتحه على YouTube.')
+          onError: () => {
+            if (activeCard !== card) return;
+            card.classList.remove('is-playing');
+            destroyCurrentPlayer();
+            activeVideoId = '';
+            showToast('تعذر تشغيل هذا الفيديو. اضغط زر التشغيل أو شاهده على YouTube.');
+          }
         }
       });
     }
 
-    function movePlayerTo(card) {
-      const shell = document.querySelector('.reel-player-shell');
-      const stage = card.querySelector('.reel-stage');
-      if (shell && stage && shell.parentElement !== stage) stage.insertBefore(shell, stage.querySelector('.reel-poster')?.nextSibling || null);
-    }
     function playCard(card) {
       if (!card) return;
       const id = card.dataset.videoId;
       if (!id) return;
-      activeCard = card;
-      movePlayerTo(card);
-      if (!ytReady || !ytPlayer) { loadYouTubeAPI(); return; }
-      if (activeVideoId !== id) {
-        activeVideoId = id;
-        ytPlayer.loadVideoById({ videoId: id });
-      } else {
-        ytPlayer.playVideo();
+      if (activeCard !== card) {
+        if (activeCard) activeCard.classList.remove('is-playing');
+        activeCard = card;
+        activeVideoId = '';
+        destroyCurrentPlayer();
       }
-      if (audioEnabled) ytPlayer.unMute();
-      else ytPlayer.mute();
-      card.classList.add('is-playing');
+      if (!ytReady || !window.YT || !window.YT.Player) {
+        loadYouTubeAPI();
+        return;
+      }
+      createPlayerForCard(card);
     }
+
     function pauseCurrentPlayer(card) {
       if (card && activeCard !== card) return;
-      if (ytReady && ytPlayer) ytPlayer.pauseVideo();
+      if (playerReady && ytPlayer) ytPlayer.pauseVideo();
       if (activeCard) activeCard.classList.remove('is-playing');
     }
+
     function setupObserver() {
       if (observer) observer.disconnect();
       observer = new IntersectionObserver(entries => {
@@ -339,16 +390,16 @@
       updateSoundButton();
       if (audioEnabled) {
         if (activeCard) {
-          if (!ytReady) {
-            playCard(activeCard);
-          } else {
+          if (playerReady && ytPlayer) {
             ytPlayer.unMute();
             ytPlayer.setVolume(100);
             ytPlayer.playVideo();
+          } else if (ytReady) {
+            createPlayerForCard(activeCard);
           }
         }
         showToast('تم طلب تفعيل الصوت للمقاطع التالية أيضاً.');
-      } else if (ytReady && ytPlayer) {
+      } else if (playerReady && ytPlayer) {
         ytPlayer.mute();
         showToast('تم كتم صوت الفيديوهات.');
       }
@@ -358,12 +409,7 @@
       if (observer) observer.disconnect();
       activeCard = null;
       activeVideoId = '';
-      if (ytPlayer) {
-        try { ytPlayer.destroy(); } catch (_) {}
-        ytPlayer = null;
-        ytReady = false;
-      }
-      document.querySelector('.reel-player-shell')?.remove();
+      destroyCurrentPlayer();
 
       if (!items.length) {
         feed.innerHTML = '<div class="empty-state">لا توجد فيديوهات مطابقة لبحثك.</div>';
