@@ -5,9 +5,29 @@
     "handle": "@forumwebtn",
     "url": "https://www.youtube.com/@forumwebtn"
   },
-  "fetchedAt": "2026-12-05T16:53:08.213Z",
-  "videoCount": 3,
+  "fetchedAt": "2026-12-05T18:35:46.487Z",
+  "videoCount": 5,
   "videos": [
+    {
+      "id": "nkGGUA02cXY",
+      "title": "#القران_راحة_نفسية #quran #القران #راحة_نفسية",
+      "description": "",
+      "publishedAt": "2026-12-05T17:18:04Z",
+      "thumbnail": "https://i.ytimg.com/vi/nkGGUA02cXY/maxresdefault.jpg",
+      "duration": "PT27S",
+      "viewCount": 0,
+      "url": "https://www.youtube.com/watch?v=nkGGUA02cXY"
+    },
+    {
+      "id": "V9he82ck5P0",
+      "title": "#القران_راحة_نفسية #quran #القران #راحة_نفسية",
+      "description": "",
+      "publishedAt": "2026-12-05T17:02:08Z",
+      "thumbnail": "https://i.ytimg.com/vi/V9he82ck5P0/maxresdefault.jpg",
+      "duration": "PT22S",
+      "viewCount": 0,
+      "url": "https://www.youtube.com/watch?v=V9he82ck5P0"
+    },
     {
       "id": "4SKtDPk6ZVE",
       "title": "#quran #القران_راحة_نفسية #القران #راحة_نفسية",
