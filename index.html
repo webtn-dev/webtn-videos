@@ -10,24 +10,48 @@
 <meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1">
 <meta name="author" content="منتديات ويب تونس">
 <link rel="canonical" href="https://webtn-dev.github.io/webtn-videos/">
+
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_AR">
 <meta property="og:site_name" content="WEBTN Videos">
 <meta property="og:title" content="WEBTN Videos | فيديوهات ويب تونس">
 <meta property="og:description" content="أحدث الفيديوهات والشروحات التقنية من منتديات ويب تونس.">
 <meta property="og:url" content="https://webtn-dev.github.io/webtn-videos/">
+
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="WEBTN Videos">
 <meta name="twitter:description" content="فيديوهات وشروحات ويب تونس.">
+
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234285F4'/%3E%3Cpath d='M25 17v30l25-15z' fill='white'/%3E%3C/svg%3E">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://i.ytimg.com" crossorigin>
 <link rel="dns-prefetch" href="https://www.youtube.com">
+
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"WEBTN Videos","url":"https://webtn-dev.github.io/webtn-videos/","inLanguage":"ar","publisher":{"@type":"Organization","name":"منتديات ويب تونس","url":"https://webtn.ahlamontada.com/","sameAs":["https://www.youtube.com/@forumwebtn"]},"potentialAction":{"@type":"SearchAction","target":"https://webtn-dev.github.io/webtn-videos/?q={search_term_string}","query-input":"required name=search_term_string"}}
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"WEBTN Videos",
+  "url":"https://webtn-dev.github.io/webtn-videos/",
+  "inLanguage":"ar",
+  "publisher":{
+    "@type":"Organization",
+    "name":"منتديات ويب تونس",
+    "url":"https://webtn.ahlamontada.com/",
+    "sameAs":["https://www.youtube.com/@forumwebtn"]
+  },
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://webtn-dev.github.io/webtn-videos/?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
 </script>
+
 <style>
 :root{
   color-scheme:light dark;
@@ -42,6 +66,7 @@
   --header:68px;
   --sw:min(420px,calc((100dvh - var(--header) - 28px)*.5625));
 }
+
 @media(prefers-color-scheme:dark){
   :root{
     --bg:#0f1115;--card:#1a1d23;--soft:#14171c;--soft2:#1f2a3d;--soft3:#2a3b58;
@@ -54,6 +79,7 @@
     --blue-dark:#8ab4f8;
   }
 }
+
 *{box-sizing:border-box}
 html{width:100%;min-height:100%;background:var(--bg);-webkit-text-size-adjust:100%}
 body{margin:0;width:100%;height:100vh;height:100dvh;overflow:hidden;color:var(--text);font-family:'Tajawal',Arial,sans-serif;background:var(--bg)}
@@ -166,7 +192,7 @@ kbd{min-width:31px;padding:4px 8px;text-align:center;border-radius:7px;color:var
 .shell{position:absolute;inset:0;z-index:2;background:#000}
 .shell iframe{display:block;width:100%;height:100%;border:0}
 
-/* Title + meta overlay (top, never blocks player controls) */
+/* VIDEO INFO */
 .info{position:absolute;z-index:4;top:0;right:0;left:0;padding:16px 16px 40px;direction:rtl;pointer-events:none;color:#fff;background:linear-gradient(180deg,#000000b8,#00000066 55%,transparent);transition:opacity .4s}
 .info b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;font-size:15px;line-height:1.6;font-weight:800;text-shadow:0 1px 3px #0008}
 .info span{display:block;margin-top:4px;font-size:11px;font-weight:600;opacity:.8}
@@ -186,7 +212,7 @@ kbd{min-width:31px;padding:4px 8px;text-align:center;border-radius:7px;color:var
 .prog{position:absolute;z-index:7;inset:auto 0 0;height:3px;background:#ffffff40}
 .prog i{display:block;height:100%;width:0;background:var(--blue);transition:width .3s linear}
 
-/* Desktop prev/next */
+/* NAVIGATION */
 .nav{position:absolute;z-index:8;left:calc(50% + var(--sw)/2 + 14px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px}
 .nb{width:46px;height:46px;display:grid;place-items:center;padding:0;border:1px solid var(--line);border-radius:50%;color:var(--text);background:var(--card);box-shadow:var(--shadow);cursor:pointer;transition:transform .2s,background .2s,color .2s,opacity .2s}
 .nb:hover:not(:disabled){background:var(--blue);color:#fff;transform:scale(1.08)}
@@ -198,6 +224,7 @@ kbd{min-width:31px;padding:4px 8px;text-align:center;border-radius:7px;color:var
 .retry:hover{background:var(--blue-dark)}
 .sk{flex:0 0 calc(100dvh - var(--header) - 28px);height:calc(100dvh - var(--header) - 28px);max-height:790px;aspect-ratio:9/16;max-width:100%;margin:14px auto;border-radius:24px;background:linear-gradient(110deg,var(--line) 30%,var(--soft) 50%,var(--line) 70%);background-size:200% 100%;animation:sh 1.5s linear infinite}
 @keyframes sh{to{background-position:-200% 0}}
+
 .toast{position:fixed;z-index:50;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,15px);max-width:calc(100vw - 28px);padding:12px 20px;border:1px solid #dadce0;border-radius:14px;color:#fff;background:#303134;box-shadow:0 5px 20px #20212430;font-size:13px;font-weight:700;line-height:1.6;text-align:center;opacity:0;pointer-events:none;transition:.25s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
@@ -221,7 +248,10 @@ kbd{min-width:31px;padding:4px 8px;text-align:center;border-radius:7px;color:var
   .shortcuts{gap:8px;margin-top:10px}
   .next-list{margin-top:10px;gap:8px}
 }
-@media(max-height:620px){.side-left .side-card:nth-child(2){display:none}.side-right .side-card:nth-child(3){display:none}}
+@media(max-height:620px){
+  .side-left .side-card:nth-child(2){display:none}
+  .side-right .side-card:nth-child(3){display:none}
+}
 
 @media(max-width:900px){
   .page{grid-template-columns:minmax(0,1fr);grid-template-areas:"main"}
@@ -253,34 +283,56 @@ kbd{min-width:31px;padding:4px 8px;text-align:center;border-radius:7px;color:var
   .prog{bottom:env(safe-area-inset-bottom)}
   .toast{bottom:calc(15px + env(safe-area-inset-bottom))}
 }
-@media(max-width:390px){#sl{display:none}.bname{font-size:15px}.search{width:105px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media(max-width:390px){
+  #sl{display:none}
+  .bname{font-size:15px}
+  .search{width:105px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+    scroll-behavior:auto!important
+  }
+}
 </style>
 </head>
+
 <body>
 
 <header class="topbar">
   <a class="brand" href="./" aria-label="WEBTN Videos - الرئيسية">
     <span class="mark" aria-hidden="true">
-      <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/>
+      </svg>
     </span>
     <span class="brand-info">
       <span class="bname"><span class="blue">WEB</span><span class="red">T</span><span class="yellow">N</span> <span class="blue">Videos</span></span>
       <span class="btag">فيديوهات ويب تونس</span>
     </span>
   </a>
+
   <div class="actions">
     <label class="sw">
       <span class="sr">البحث عن فيديو</span>
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"/>
+        <path d="m20 20-3.5-3.5"/>
+      </svg>
       <input class="search" id="search" type="search" placeholder="ابحث عن فيديو..." autocomplete="off" enterkeyhint="search">
     </label>
+
     <button class="btn btn-sound" id="sound" type="button" aria-pressed="false">
       <span id="si" aria-hidden="true"></span>
       <span id="sl">تفعيل الصوت</span>
     </button>
-    <a class="btn btn-yt" href="https://www.youtube.com/@forumwebtn" target="_blank" rel="noopener" aria-label="قناة ويب تونس على يوتيوب">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.3 5 12 5 12 5s-6.3 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2C2 8.76 2 12 2 12s0 3.24.4 4.8a2.5 2.5 0 0 0 1.76 1.77C5.7 19 12 19 12 19s6.3 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77C22 15.24 22 12 22 12s0-3.24-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg>
+
+    <a class="btn btn-yt" href="https://www.youtube.com/@forumwebtn" target="_blank" rel="noopener noreferrer" aria-label="قناة ويب تونس على يوتيوب">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.3 5 12 5 12 5s-6.3 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2C2 8.76 2 12 2 12s0 3.24.4 4.8a2.5 2.5 0 0 0 1.76 1.77C5.7 19 12 19 12 19s6.3 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77C22 15.24 22 12 22 12s0-3.24-.4-4.8zM10 15V9l5.2 3L10 15z"/>
+      </svg>
       <span>قناة يوتيوب</span>
     </a>
   </div>
@@ -290,11 +342,15 @@ kbd{min-width:31px;padding:4px 8px;text-align:center;border-radius:7px;color:var
 
   <aside class="side side-left" aria-label="معلومات المشاهدة">
     <div class="side-inner">
+
       <section class="side-card">
         <div class="eyebrow"><span class="dot"></span>التالي في القائمة</div>
         <h3>الفيديوهات القادمة</h3>
-        <div class="next-list" id="nextList"><p>ابدأ المشاهدة لتظهر المقاطع التالية هنا.</p></div>
+        <div class="next-list" id="nextList">
+          <p>ابدأ المشاهدة لتظهر المقاطع التالية هنا.</p>
+        </div>
       </section>
+
       <section class="side-card">
         <h3>اختصارات المشاهدة</h3>
         <p>تحكم في التنقل باستخدام لوحة المفاتيح.</p>
@@ -304,65 +360,100 @@ kbd{min-width:31px;padding:4px 8px;text-align:center;border-radius:7px;color:var
           <div class="shortcut"><span>تفعيل / كتم الصوت</span><kbd>M</kbd></div>
         </div>
       </section>
+
       <div class="side-footer">WEBTN Videos · منصة الفيديوهات التابعة لمنتديات ويب تونس</div>
     </div>
   </aside>
 
   <main class="area" id="area">
     <h1 class="sr">فيديوهات منتديات ويب تونس WEBTN</h1>
-    <section class="feed" id="feed" aria-live="polite" aria-label="فيديوهات ويب تونس">
+    <section class="feed" id="feed" aria-label="فيديوهات ويب تونس">
       <div class="sk" aria-hidden="true"></div>
     </section>
-    <noscript><p class="status">يتطلب عرض الفيديوهات تفعيل JavaScript. <a href="https://www.youtube.com/@forumwebtn">شاهد قناة يوتيوب</a>.</p></noscript>
+    <noscript>
+      <p class="status">يتطلب عرض الفيديوهات تفعيل JavaScript. <a href="https://www.youtube.com/@forumwebtn">شاهد قناة يوتيوب</a>.</p>
+    </noscript>
   </main>
 
   <div class="nav" aria-label="التنقل بين الفيديوهات">
     <button class="nb" id="prev" type="button" aria-label="الفيديو السابق" title="الفيديو السابق" disabled>
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m6 15 6-6 6 6"/>
+      </svg>
     </button>
     <button class="nb" id="next" type="button" aria-label="الفيديو التالي" title="الفيديو التالي" disabled>
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m6 9 6 6 6-6"/>
+      </svg>
     </button>
   </div>
 
   <aside class="side side-right" aria-label="منصة ويب تونس">
     <div class="side-inner">
+
       <section class="side-card">
         <div class="eyebrow"><span class="dot"></span>مرحباً بك في WEBTN</div>
         <h2>عالم ويب تونس، الآن بالفيديو.</h2>
         <p>مساحة مرئية لمشاركة الشروحات التقنية والأدوات والمحتوى الرقمي من مجتمعنا.</p>
         <div class="stats">
           <div class="stat blue">
-            <div class="stat-label"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>الفيديوهات</div>
+            <div class="stat-label">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="5" width="18" height="14" rx="3"/>
+                <path d="m10 9 5 3-5 3z"/>
+              </svg>
+              الفيديوهات
+            </div>
             <strong id="cnt">—</strong>
           </div>
           <div class="stat green">
-            <div class="stat-label"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg>المصدر</div>
+            <div class="stat-label">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M8 12h8M12 8v8"/>
+              </svg>
+              المصدر
+            </div>
             <strong style="font-size:17px">YouTube</strong>
           </div>
         </div>
       </section>
+
       <section class="side-card">
         <h3>المشاهدة الآن</h3>
         <div class="current-box">
-          <div class="current-label"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 5v14l11-7z"/></svg>المقطع الحالي</div>
+          <div class="current-label">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+            المقطع الحالي
+          </div>
           <div class="current-title" id="currentTitle">اختر مقطعاً لبدء المشاهدة</div>
           <div class="current-number" id="currentNumber">0 / 0</div>
           <div class="read-progress"><i id="readBar"></i></div>
         </div>
       </section>
+
       <section class="side-card">
         <h3>تابع مجتمعنا</h3>
         <p>اكتشف المزيد من المحتوى والأدوات والنقاشات التقنية في منتديات ويب تونس.</p>
         <div style="display:flex;flex-direction:column;gap:9px;margin-top:15px">
-          <a class="side-link" href="https://webtn.ahlamontada.com/" target="_blank" rel="noopener">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>زيارة المنتدى
+          <a class="side-link" href="https://webtn.ahlamontada.com/" target="_blank" rel="noopener noreferrer">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>
+            </svg>
+            زيارة المنتدى
           </a>
-          <a class="side-link red-link" href="https://www.youtube.com/@forumwebtn" target="_blank" rel="noopener">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.3 5 12 5 12 5s-6.3 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2C2 8.76 2 12 2 12s0 3.24.4 4.8a2.5 2.5 0 0 0 1.76 1.77C5.7 19 12 19 12 19s6.3 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77C22 15.24 22 12 22 12s0-3.24-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg>قناة يوتيوب
+          <a class="side-link red-link" href="https://www.youtube.com/@forumwebtn" target="_blank" rel="noopener noreferrer">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.3 5 12 5 12 5s-6.3 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2C2 8.76 2 12 2 12s0 3.24.4 4.8a2.5 2.5 0 0 0 1.76 1.77C5.7 19 12 19 12 19s6.3 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77C22 15.24 22 12 22 12s0-3.24-.4-4.8zM10 15V9l5.2 3L10 15z"/>
+            </svg>
+            قناة يوتيوب
           </a>
         </div>
       </section>
+
       <div class="side-footer">جميع الحقوق محفوظة لمنتديات ويب تونس WEBTN</div>
     </div>
   </aside>
@@ -372,403 +463,1285 @@ kbd{min-width:31px;padding:4px 8px;text-align:center;border-radius:7px;color:var
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-/* CONFIGURATION */
+'use strict';
+
+/* =========================================================
+   CONFIGURATION
+========================================================= */
+
 const DATA_URL='https://raw.githubusercontent.com/webtn-dev/webtn-videos/main/public/videos.json';
 const YT_API='https://www.youtube.com/iframe_api';
+const VIDEO_ID_PATTERN=/^[A-Za-z0-9_-]{11}$/;
+const IMAGE_HOSTS=['i.ytimg.com','img.youtube.com'];
+const LOAD_TIMEOUT=15000;
+const MAX_VIDEOS=300;
+
+/* =========================================================
+   ELEMENTS
+========================================================= */
 
 const $=id=>document.getElementById(id);
-const feed=$('feed'),area=$('area'),search=$('search'),cnt=$('cnt');
-const soundBtn=$('sound'),sl=$('sl'),si=$('si'),toast=$('toast');
-const currentTitle=$('currentTitle'),currentNumber=$('currentNumber'),readBar=$('readBar');
-const prevBtn=$('prev'),nextBtn=$('next'),nextList=$('nextList');
 
-/* ICONS */
+const feed=$('feed');
+const area=$('area');
+const search=$('search');
+const cnt=$('cnt');
+
+const soundBtn=$('sound');
+const sl=$('sl');
+const si=$('si');
+const toast=$('toast');
+
+const currentTitle=$('currentTitle');
+const currentNumber=$('currentNumber');
+const readBar=$('readBar');
+
+const prevBtn=$('prev');
+const nextBtn=$('next');
+const nextList=$('nextList');
+
+/* =========================================================
+   ICONS
+========================================================= */
+
 const IC={
   play:`<svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>`,
+
   on:`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>`,
+
   off:`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="m22 9-6 6m0-6 6 6"/></svg>`,
+
   yt:`<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.3 5 12 5 12 5s-6.3 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2C2 8.76 2 12 2 12s0 3.24.4 4.8a2.5 2.5 0 0 0 1.76 1.77C5.7 19 12 19 12 19s6.3 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77C22 15.24 22 12 22 12s0-3.24-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg>`,
+
   share:`<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>`,
+
   link:`<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>`,
+
   empty:`<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>`
 };
 
-/* STATE */
-let all=[],obs=null,yt=null,ytReady=false,pReady=false,card=null,vid='',audio=false,tt=null,pt=null,st=null;
-try{audio=localStorage.getItem('webtn-video-audio')==='on'}catch(_){}
+/* =========================================================
+   STATE
+========================================================= */
 
-/* HELPERS */
-const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmtN=v=>Number(v||0).toLocaleString('ar');
+let all=[];
+let obs=null;
 
-function metaLine(v){
-  const parts=[];
-  if(v.viewCount!=null&&Number(v.viewCount)>0)parts.push(fmtN(v.viewCount)+' مشاهدة');
-  if(v.publishedAt){
-    const d=new Date(v.publishedAt);
-    if(!isNaN(d))parts.push(d.toLocaleDateString('ar',{year:'numeric',month:'short',day:'numeric'}));
+let yt=null;
+let ytReady=false;
+let ytLoading=false;
+let ytLoadTimer=null;
+
+let card=null;
+let playerCard=null;
+let vid='';
+
+let audio=false;
+let pReady=false;
+
+let playerGeneration=0;
+
+let toastTimer=null;
+let progressTimer=null;
+let searchTimer=null;
+let loadController=null;
+let loadGeneration=0;
+
+let pageWasHidden=false;
+
+try{
+  audio=localStorage.getItem('webtn-video-audio')==='on';
+}catch(_){}
+
+/* =========================================================
+   HELPERS
+========================================================= */
+
+const esc=value=>String(value??'').replace(/[&<>"']/g,char=>({
+  '&':'&amp;',
+  '<':'&lt;',
+  '>':'&gt;',
+  '"':'&quot;',
+  "'":'&#39;'
+}[char]));
+
+function fmtN(value){
+  const n=Number(value);
+  return Number.isFinite(n)&&n>=0?n.toLocaleString('ar'):'0';
+}
+
+function validDate(value){
+  if(!value)return '';
+  const d=new Date(value);
+  if(Number.isNaN(d.getTime()))return '';
+  return d.toISOString();
+}
+
+function safeThumbnail(value,id){
+  if(typeof value==='string'&&value.trim()){
+    try{
+      const url=new URL(value);
+      if(url.protocol==='https:'&&IMAGE_HOSTS.includes(url.hostname)){
+        return url.href;
+      }
+    }catch(_){}
   }
+  return 'https://i.ytimg.com/vi/'+encodeURIComponent(id)+'/hqdefault.jpg';
+}
+
+function normalizeVideo(item){
+  if(!item||typeof item!=='object')return null;
+
+  const id=String(item.id||'').trim();
+
+  if(!VIDEO_ID_PATTERN.test(id))return null;
+
+  const title=String(item.title||'فيديو من WEBTN').trim().slice(0,250);
+  const description=String(item.description||'').trim().slice(0,2000);
+  const thumbnail=safeThumbnail(item.thumbnail,id);
+
+  let viewCount=Number(item.viewCount);
+  if(!Number.isFinite(viewCount)||viewCount<0)viewCount=0;
+  viewCount=Math.floor(viewCount);
+
+  const publishedAt=validDate(item.publishedAt);
+
+  return{
+    id,
+    title:title||'فيديو من WEBTN',
+    description,
+    thumbnail,
+    viewCount,
+    publishedAt
+  };
+}
+
+function normalizeVideos(data){
+  if(!data||!Array.isArray(data.videos))return [];
+
+  const result=[];
+  const seen=new Set();
+
+  for(const item of data.videos.slice(0,MAX_VIDEOS)){
+    const video=normalizeVideo(item);
+    if(!video||seen.has(video.id))continue;
+
+    seen.add(video.id);
+    result.push(video);
+  }
+
+  return result;
+}
+
+function metaLine(video){
+  const parts=[];
+
+  if(video.viewCount>0){
+    parts.push(fmtN(video.viewCount)+' مشاهدة');
+  }
+
+  if(video.publishedAt){
+    const d=new Date(video.publishedAt);
+    parts.push(d.toLocaleDateString('ar',{
+      year:'numeric',
+      month:'short',
+      day:'numeric'
+    }));
+  }
+
   return parts.join(' · ');
 }
 
-function say(m){
-  toast.textContent=m;
+function say(message){
+  toast.textContent=message;
   toast.classList.add('show');
-  clearTimeout(tt);
-  tt=setTimeout(()=>toast.classList.remove('show'),2600);
+
+  clearTimeout(toastTimer);
+
+  toastTimer=setTimeout(()=>{
+    toast.classList.remove('show');
+  },2800);
 }
 
-/* SIDE INFO + NAV STATE */
-function updateSide(c){
-  if(!c)return;
-  const list=[...feed.querySelectorAll('.reel')];
-  const index=list.indexOf(c);
-  currentTitle.textContent=c.dataset.title||'فيديو من WEBTN';
-  currentNumber.textContent=(index+1).toLocaleString('ar')+' / '+list.length.toLocaleString('ar');
-  readBar.style.width=(list.length?((index+1)/list.length)*100:0)+'%';
-  prevBtn.disabled=index<=0;
-  nextBtn.disabled=index<0||index>=list.length-1;
-  upNext(list,index);
+function getVideoList(){
+  return [...feed.querySelectorAll('.reel')];
 }
 
-function upNext(list,index){
-  const nx=list.slice(index+1,index+4);
-  if(!nx.length){nextList.innerHTML='<p>هذا آخر فيديو في القائمة.</p>';return}
-  nextList.innerHTML=nx.map(r=>{
-    const im=r.querySelector('.poster');
-    return '<button class="next-item" type="button" data-go="'+esc(r.dataset.videoId)+'"><img src="'+esc(im?im.getAttribute('src'):'')+'" alt="" loading="lazy"><span>'+esc(r.dataset.title)+'</span></button>';
-  }).join('');
+function getActiveIndex(){
+  return getVideoList().indexOf(card);
 }
-nextList.addEventListener('click',e=>{
-  const b=e.target.closest('[data-go]');
-  if(!b)return;
-  const t=[...feed.querySelectorAll('.reel')].find(r=>r.dataset.videoId===b.dataset.go);
-  if(t)t.scrollIntoView({behavior:'smooth',block:'start'});
-});
 
-/* SOUND BUTTON */
+function isCurrentCard(c){
+  return !!(
+    c&&
+    c===card&&
+    c.isConnected&&
+    c.classList.contains('act')
+  );
+}
+
+/* =========================================================
+   SOUND BUTTON
+========================================================= */
+
 function upSound(){
   soundBtn.classList.toggle('on',audio);
   soundBtn.setAttribute('aria-pressed',String(audio));
   soundBtn.title=audio?'إيقاف الصوت':'تفعيل الصوت';
+
   si.innerHTML=audio?IC.on:IC.off;
   sl.textContent=audio?'الصوت مفعّل':'تفعيل الصوت';
 }
+
 upSound();
 
-/* YOUTUBE API */
-function loadYT(){
-  if(window.YT&&window.YT.Player){ytReady=true;if(card)mk(card);return}
-  if(document.querySelector('script[src="'+YT_API+'"]'))return;
-  const s=document.createElement('script');
-  s.src=YT_API;s.async=true;
-  s.onerror=()=>say('تعذر تحميل مشغل YouTube. تحقق من الاتصال ثم حدّث الصفحة.');
-  document.head.appendChild(s);
-}
-window.onYouTubeIframeAPIReady=()=>{ytReady=true;if(card)mk(card)};
+/* =========================================================
+   TOAST / CLIPBOARD
+========================================================= */
 
-/* PROGRESS */
-function stopProg(){clearInterval(pt);pt=null}
+async function copy(text){
+  try{
+    if(navigator.clipboard&&window.isSecureContext){
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  }catch(_){}
+
+  const textarea=document.createElement('textarea');
+
+  textarea.value=text;
+  textarea.setAttribute('readonly','');
+  textarea.style.cssText='position:fixed;top:-1000px;left:-1000px;opacity:0';
+
+  document.body.appendChild(textarea);
+  textarea.select();
+
+  let success=false;
+
+  try{
+    success=document.execCommand('copy');
+  }catch(_){}
+
+  textarea.remove();
+
+  return success;
+}
+
+/* =========================================================
+   VIDEO URL
+========================================================= */
+
+function shareUrl(id){
+  const url=new URL(location.href);
+  url.search='';
+  url.hash=id;
+  return url.href;
+}
+
+function setVideoHash(id){
+  try{
+    history.replaceState(null,'','#'+encodeURIComponent(id));
+  }catch(_){}
+}
+
+/* =========================================================
+   SIDE INFORMATION
+========================================================= */
+
+function updateSide(c){
+  if(!c)return;
+
+  const list=getVideoList();
+  const index=list.indexOf(c);
+
+  if(index<0)return;
+
+  currentTitle.textContent=c.dataset.title||'فيديو من WEBTN';
+
+  currentNumber.textContent=
+    (index+1).toLocaleString('ar')+
+    ' / '+
+    list.length.toLocaleString('ar');
+
+  readBar.style.width=
+    (list.length?((index+1)/list.length)*100:0)+'%';
+
+  prevBtn.disabled=index<=0;
+  nextBtn.disabled=index>=list.length-1;
+
+  upNext(list,index);
+}
+
+function upNext(list,index){
+  const upcoming=list.slice(index+1,index+4);
+
+  if(!upcoming.length){
+    nextList.innerHTML='<p>هذا آخر فيديو في القائمة.</p>';
+    return;
+  }
+
+  nextList.innerHTML=upcoming.map(reel=>{
+    const image=reel.querySelector('.poster');
+    const imageUrl=image?image.getAttribute('src'):'';
+
+    return `
+      <button class="next-item" type="button" data-go="${esc(reel.dataset.videoId)}">
+        <img src="${esc(imageUrl)}" alt="" loading="lazy" decoding="async">
+        <span>${esc(reel.dataset.title)}</span>
+      </button>
+    `;
+  }).join('');
+}
+
+nextList.addEventListener('click',event=>{
+  const button=event.target.closest('[data-go]');
+  if(!button)return;
+
+  const target=getVideoList().find(reel=>
+    reel.dataset.videoId===button.dataset.go
+  );
+
+  if(target){
+    target.scrollIntoView({
+      behavior:'smooth',
+      block:'start'
+    });
+  }
+});
+
+/* =========================================================
+   YOUTUBE API LOADER
+========================================================= */
+
+function resetYTLoader(){
+  ytLoading=false;
+
+  clearTimeout(ytLoadTimer);
+  ytLoadTimer=null;
+
+  document.querySelectorAll('script[data-webtn-yt="1"]').forEach(script=>{
+    script.remove();
+  });
+}
+
+function loadYT(){
+  if(window.YT&&window.YT.Player){
+    ytReady=true;
+
+    if(card)mk(card);
+
+    return;
+  }
+
+  if(ytLoading)return;
+
+  ytLoading=true;
+
+  const script=document.createElement('script');
+
+  script.src=YT_API;
+  script.async=true;
+  script.dataset.webtnYt='1';
+
+  script.onerror=()=>{
+    resetYTLoader();
+    say('تعذر تحميل مشغل YouTube. تحقق من الاتصال ثم أعد المحاولة.');
+  };
+
+  ytLoadTimer=setTimeout(()=>{
+    if(!ytReady){
+      resetYTLoader();
+      say('استغرق تحميل مشغل YouTube وقتاً طويلاً. حاول مرة أخرى.');
+    }
+  },LOAD_TIMEOUT);
+
+  document.head.appendChild(script);
+}
+
+window.onYouTubeIframeAPIReady=()=>{
+  ytReady=true;
+  ytLoading=false;
+
+  clearTimeout(ytLoadTimer);
+  ytLoadTimer=null;
+
+  if(card&&isCurrentCard(card)){
+    mk(card);
+  }
+};
+
+/* =========================================================
+   PLAYER PROGRESS
+========================================================= */
+
+function stopProg(){
+  clearInterval(progressTimer);
+  progressTimer=null;
+}
+
 function startProg(c){
   stopProg();
+
   const bar=c.querySelector('.prog i');
-  pt=setInterval(()=>{
-    try{const d=yt.getDuration();if(d>0&&bar)bar.style.width=(yt.getCurrentTime()/d*100)+'%'}catch(_){}
-  },400);
+
+  progressTimer=setInterval(()=>{
+    if(!yt||!pReady||playerCard!==c||!isCurrentCard(c)){
+      stopProg();
+      return;
+    }
+
+    try{
+      const duration=yt.getDuration();
+      const current=yt.getCurrentTime();
+
+      if(duration>0&&bar){
+        const percent=Math.min(100,Math.max(0,current/duration*100));
+        bar.style.width=percent+'%';
+      }
+    }catch(_){}
+  },500);
 }
 
-/* DESTROY PLAYER */
+/* =========================================================
+   DESTROY PLAYER
+========================================================= */
+
 function kill(){
   stopProg();
-  if(yt){try{yt.destroy()}catch(_){}}
-  yt=null;pReady=false;
-  document.querySelector('.shell')?.remove();
+
+  playerGeneration++;
+
+  const oldPlayer=yt;
+  const oldCard=playerCard;
+
+  yt=null;
+  playerCard=null;
+  pReady=false;
+  vid='';
+
+  if(oldPlayer){
+    try{
+      oldPlayer.stopVideo();
+    }catch(_){}
+
+    try{
+      oldPlayer.destroy();
+    }catch(_){}
+  }
+
+  if(oldCard){
+    oldCard.querySelector('.shell')?.remove();
+    oldCard.classList.remove('go');
+  }
 }
 
-/* CREATE PLAYER */
+/* =========================================================
+   CREATE PLAYER
+========================================================= */
+
 function mk(c){
   if(!c||!ytReady||!window.YT||!window.YT.Player)return;
-  const id=c.dataset.videoId;
-  if(!id)return;
+  if(!isCurrentCard(c))return;
 
-  if(yt&&vid===id){
-    if(pReady){audio?yt.unMute():yt.mute();yt.playVideo()}
+  const id=c.dataset.videoId;
+
+  if(!VIDEO_ID_PATTERN.test(id||''))return;
+
+  if(yt&&playerCard===c&&vid===id){
+    if(pReady){
+      try{
+        if(audio){
+          yt.unMute();
+          yt.setVolume(100);
+        }else{
+          yt.mute();
+        }
+
+        yt.playVideo();
+      }catch(_){}
+    }
+
     return;
   }
 
   kill();
-  card=c;vid=id;
+
+  if(!isCurrentCard(c))return;
+
+  const generation=playerGeneration;
+
+  playerCard=c;
+  vid=id;
 
   const stage=c.querySelector('.stage');
+
+  if(!stage)return;
+
   const shell=document.createElement('div');
   shell.className='shell';
-  const mount=document.createElement('div');
-  mount.id='webtn-yt';
-  shell.appendChild(mount);
-  const poster=stage.querySelector('.poster');
-  stage.insertBefore(shell,poster?poster.nextSibling:stage.firstChild);
 
-  yt=new YT.Player(mount,{
-    width:'100%',height:'100%',videoId:id,
-    playerVars:{autoplay:1,controls:1,playsinline:1,rel:0,enablejsapi:1,origin:location.origin,modestbranding:1,mute:audio?0:1},
-    events:{
-      onReady:e=>{
-        if(card!==c)return;
-        pReady=true;
-        e.target.setVolume(100);
-        audio?e.target.unMute():e.target.mute();
-        e.target.playVideo();
+  const mount=document.createElement('div');
+  mount.id='webtn-yt-'+generation;
+
+  shell.appendChild(mount);
+
+  const poster=stage.querySelector('.poster');
+
+  stage.insertBefore(
+    shell,
+    poster?poster.nextSibling:stage.firstChild
+  );
+
+  try{
+    yt=new YT.Player(mount,{
+      width:'100%',
+      height:'100%',
+      videoId:id,
+
+      playerVars:{
+        autoplay:1,
+        controls:1,
+        playsinline:1,
+        rel:0,
+        enablejsapi:1,
+        origin:location.origin,
+        mute:audio?0:1
       },
-      onStateChange:e=>{
-        if(card!==c)return;
-        if(e.data===YT.PlayerState.PLAYING){c.classList.add('go');startProg(c)}
-        if(e.data===YT.PlayerState.PAUSED||e.data===YT.PlayerState.ENDED){c.classList.remove('go');stopProg()}
-      },
-      onError:()=>{
-        if(card!==c)return;
-        c.classList.remove('go');
-        kill();vid='';
-        say('تعذر تشغيل هذا الفيديو. حاول مرة أخرى أو شاهده على YouTube.');
+
+      events:{
+
+        onReady:event=>{
+          const player=event.target;
+
+          const stillCurrent=
+            generation===playerGeneration&&
+            yt===player&&
+            playerCard===c&&
+            isCurrentCard(c);
+
+          if(!stillCurrent){
+            try{player.stopVideo()}catch(_){}
+            return;
+          }
+
+          pReady=true;
+
+          try{
+            const iframe=player.getIframe();
+            if(iframe){
+              iframe.title='مشغل فيديو: '+(c.dataset.title||'WEBTN');
+              iframe.setAttribute('allow','autoplay; encrypted-media; picture-in-picture; fullscreen');
+            }
+          }catch(_){}
+
+          try{
+            player.setVolume(100);
+
+            if(audio){
+              player.unMute();
+            }else{
+              player.mute();
+            }
+
+            player.playVideo();
+          }catch(error){
+            console.warn('WEBTN player ready:',error);
+            say('تعذر بدء تشغيل الفيديو تلقائياً. اضغط زر التشغيل داخل المشغل.');
+          }
+        },
+
+        onStateChange:event=>{
+          if(
+            generation!==playerGeneration||
+            yt!==event.target||
+            playerCard!==c||
+            !isCurrentCard(c)
+          )return;
+
+          if(event.data===YT.PlayerState.PLAYING){
+            c.classList.add('go');
+            startProg(c);
+          }
+
+          if(
+            event.data===YT.PlayerState.PAUSED||
+            event.data===YT.PlayerState.ENDED||
+            event.data===YT.PlayerState.BUFFERING
+          ){
+            if(event.data!==YT.PlayerState.BUFFERING){
+              c.classList.remove('go');
+              stopProg();
+            }
+          }
+
+          if(event.data===YT.PlayerState.ENDED){
+            const bar=c.querySelector('.prog i');
+            if(bar)bar.style.width='100%';
+          }
+        },
+
+        onError:event=>{
+          if(
+            generation!==playerGeneration||
+            playerCard!==c
+          )return;
+
+          console.warn('YouTube player error:',event.data);
+
+          c.classList.remove('go');
+
+          kill();
+
+          say('تعذر تشغيل هذا الفيديو. حاول مرة أخرى أو شاهده على YouTube.');
+        }
       }
-    }
-  });
+    });
+  }catch(error){
+    console.error('WEBTN player creation:',error);
+
+    kill();
+
+    say('حدث خطأ أثناء إنشاء مشغل الفيديو.');
+  }
 }
 
-/* PLAY / PAUSE */
+/* =========================================================
+   PLAY / PAUSE
+========================================================= */
+
 function play(c){
-  if(!c)return;
+  if(!c||!c.isConnected)return;
+
   const id=c.dataset.videoId;
-  if(!id)return;
+
+  if(!VIDEO_ID_PATTERN.test(id||''))return;
 
   if(card!==c){
-    if(card)card.classList.remove('go','act');
-    card=c;vid='';kill();
+    if(card){
+      card.classList.remove('go','act');
+    }
+
+    kill();
+
+    card=c;
   }
 
   c.classList.add('act');
-  updateSide(c);
-  try{history.replaceState(null,'','#'+encodeURIComponent(id))}catch(_){}
 
-  if(!ytReady||!window.YT||!window.YT.Player){loadYT();return}
+  updateSide(c);
+  setVideoHash(id);
+
+  if(!ytReady||!window.YT||!window.YT.Player){
+    loadYT();
+    return;
+  }
+
   mk(c);
 }
 
 function pause(c){
-  if(c&&card!==c)return;
-  if(pReady&&yt)yt.pauseVideo();
-  if(card)card.classList.remove('go');
+  if(!c||card!==c)return;
+
+  if(pReady&&yt&&playerCard===c){
+    try{
+      yt.pauseVideo();
+    }catch(_){}
+  }
+
+  c.classList.remove('go');
+
   stopProg();
 }
 
-/* OBSERVER */
+/* =========================================================
+   INTERSECTION OBSERVER
+========================================================= */
+
 function observe(){
-  if(obs)obs.disconnect();
-  obs=new IntersectionObserver(es=>{
-    es.forEach(e=>{
-      const c=e.target;
-      if(e.isIntersecting&&e.intersectionRatio>=.68)play(c);
-      else if(card===c)pause(c);
-    });
-  },{root:area,threshold:[0,.35,.68,1]});
-  feed.querySelectorAll('.reel').forEach(c=>obs.observe(c));
+  if(obs){
+    obs.disconnect();
+    obs=null;
+  }
+
+  if(!('IntersectionObserver'in window)){
+    const first=getVideoList()[0];
+    if(first)play(first);
+    return;
+  }
+
+  obs=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      const c=entry.target;
+
+      if(
+        entry.isIntersecting&&
+        entry.intersectionRatio>=0.68
+      ){
+        play(c);
+      }else if(card===c){
+        pause(c);
+      }
+    }
+  },{
+    root:area,
+    threshold:[0,0.35,0.68,1]
+  });
+
+  getVideoList().forEach(c=>obs.observe(c));
 }
 
-/* SOUND CONTROL */
+/* =========================================================
+   SOUND CONTROL
+========================================================= */
+
 function toggleSound(){
   audio=!audio;
-  try{localStorage.setItem('webtn-video-audio',audio?'on':'off')}catch(_){}
+
+  try{
+    localStorage.setItem(
+      'webtn-video-audio',
+      audio?'on':'off'
+    );
+  }catch(_){}
+
   upSound();
+
   if(audio){
     if(card){
-      if(pReady&&yt){yt.unMute();yt.setVolume(100);yt.playVideo()}
-      else if(ytReady){mk(card)}
+      if(pReady&&yt&&playerCard===card){
+        try{
+          yt.unMute();
+          yt.setVolume(100);
+          yt.playVideo();
+        }catch(_){}
+      }else if(ytReady){
+        mk(card);
+      }else{
+        loadYT();
+      }
     }
+
     say('تم تفعيل الصوت للمقاطع التالية أيضاً.');
-  }else if(pReady&&yt){
-    yt.mute();
+  }else{
+    if(pReady&&yt&&playerCard===card){
+      try{
+        yt.mute();
+      }catch(_){}
+    }
+
     say('تم كتم صوت الفيديوهات.');
   }
 }
+
 soundBtn.addEventListener('click',toggleSound);
 
-/* SHARE AND COPY */
-function shareUrl(id){return location.origin+location.pathname+'#'+encodeURIComponent(id)}
+/* =========================================================
+   SHARE / COPY
+========================================================= */
 
-async function copy(t){
-  try{await navigator.clipboard.writeText(t);return true}
-  catch(_){
-    const a=document.createElement('textarea');
-    a.value=t;a.style.cssText='position:fixed;opacity:0';
-    document.body.appendChild(a);a.select();
-    let ok=false;
-    try{ok=document.execCommand('copy')}catch(_){}
-    a.remove();
-    return ok;
-  }
-}
+feed.addEventListener('click',async event=>{
+  const playButton=event.target.closest('.play');
 
-feed.addEventListener('click',async e=>{
-  const p=e.target.closest('.play');
-  if(p){
-    play(p.closest('.reel'));
-    if(!audio)say('لتشغيل الصوت اضغط زر تفعيل الصوت أعلى الصفحة.');
+  if(playButton){
+    const reel=playButton.closest('.reel');
+
+    play(reel);
+
+    if(!audio){
+      say('لتشغيل الصوت اضغط زر تفعيل الصوت أعلى الصفحة.');
+    }
+
     return;
   }
-  const b=e.target.closest('[data-act]');
-  if(!b)return;
-  const c=b.closest('.reel');
-  const id=c.dataset.videoId;
-  const t=c.dataset.title||'فيديو من WEBTN';
 
-  if(b.dataset.act==='share'){
-    if(navigator.share){try{await navigator.share({title:t,text:t,url:shareUrl(id)})}catch(_){}}
-    else say((await copy(shareUrl(id)))?'تم نسخ رابط الفيديو.':'تعذر نسخ الرابط.');
-  }else if(b.dataset.act==='copy'){
-    say((await copy(shareUrl(id)))?'تم نسخ رابط الفيديو.':'تعذر نسخ الرابط.');
+  const button=event.target.closest('[data-act]');
+
+  if(!button)return;
+
+  const reel=button.closest('.reel');
+
+  if(!reel)return;
+
+  const id=reel.dataset.videoId;
+  const title=reel.dataset.title||'فيديو من WEBTN';
+
+  if(button.dataset.act==='share'){
+    if(navigator.share){
+      try{
+        await navigator.share({
+          title,
+          text:title,
+          url:shareUrl(id)
+        });
+      }catch(error){
+        if(error.name!=='AbortError'){
+          say('تعذرت مشاركة الرابط.');
+        }
+      }
+    }else{
+      say(
+        await copy(shareUrl(id))
+        ?'تم نسخ رابط الفيديو.'
+        :'تعذر نسخ الرابط.'
+      );
+    }
+  }
+
+  if(button.dataset.act==='copy'){
+    say(
+      await copy(shareUrl(id))
+      ?'تم نسخ رابط الفيديو.'
+      :'تعذر نسخ الرابط.'
+    );
   }
 });
 
-/* SEO STRUCTURED DATA */
+/* =========================================================
+   STRUCTURED DATA
+========================================================= */
+
 function jsonld(items){
   document.getElementById('ld-videos')?.remove();
+
   if(!items.length)return;
-  const list=items.slice(0,50).map((v,i)=>({
-    '@type':'ListItem',position:i+1,
-    item:{
+
+  const list=items.slice(0,50).map((video,index)=>{
+    const item={
       '@type':'VideoObject',
-      name:v.title||'فيديو من WEBTN',
-      description:(v.description||v.title||'فيديو من منتديات ويب تونس').slice(0,300),
-      thumbnailUrl:v.thumbnail||'https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg',
-      uploadDate:v.publishedAt||undefined,
-      embedUrl:'https://www.youtube.com/embed/'+v.id,
-      contentUrl:'https://www.youtube.com/watch?v='+v.id,
-      inLanguage:'ar',
-      interactionStatistic:{'@type':'InteractionCounter',interactionType:{'@type':'WatchAction'},userInteractionCount:Number(v.viewCount||0)}
+      name:video.title,
+      description:(video.description||video.title||'فيديو من منتديات ويب تونس').slice(0,300),
+      thumbnailUrl:video.thumbnail,
+      embedUrl:'https://www.youtube.com/embed/'+video.id,
+      contentUrl:'https://www.youtube.com/watch?v='+video.id,
+      inLanguage:'ar'
+    };
+
+    if(video.publishedAt){
+      item.uploadDate=video.publishedAt;
     }
-  }));
-  const s=document.createElement('script');
-  s.type='application/ld+json';s.id='ld-videos';
-  s.textContent=JSON.stringify({'@context':'https://schema.org','@type':'ItemList',itemListElement:list}).replace(/</g,'\\u003c');
-  document.head.appendChild(s);
+
+    if(video.viewCount>0){
+      item.interactionStatistic={
+        '@type':'InteractionCounter',
+        interactionType:{
+          '@type':'WatchAction'
+        },
+        userInteractionCount:video.viewCount
+      };
+    }
+
+    return{
+      '@type':'ListItem',
+      position:index+1,
+      item
+    };
+  });
+
+  const script=document.createElement('script');
+
+  script.type='application/ld+json';
+  script.id='ld-videos';
+
+  script.textContent=JSON.stringify({
+    '@context':'https://schema.org',
+    '@type':'ItemList',
+    itemListElement:list
+  }).replace(/</g,'\\u003c');
+
+  document.head.appendChild(script);
 }
 
-/* RENDER */
-function render(items){
-  if(obs)obs.disconnect();
-  card=null;vid='';kill();
+/* =========================================================
+   RENDER VIDEOS
+========================================================= */
 
+function resetSide(){
   currentTitle.textContent='اختر مقطعاً لبدء المشاهدة';
   currentNumber.textContent='0 / 0';
   readBar.style.width='0%';
-  prevBtn.disabled=true;nextBtn.disabled=true;
+
+  prevBtn.disabled=true;
+  nextBtn.disabled=true;
+
   nextList.innerHTML='<p>ابدأ المشاهدة لتظهر المقاطع التالية هنا.</p>';
+}
+
+function render(items){
+  if(obs){
+    obs.disconnect();
+    obs=null;
+  }
+
+  card=null;
+
+  kill();
+
+  resetSide();
+
   cnt.textContent=items.length.toLocaleString('ar');
 
+  /* تحديث SEO حتى عند عدم وجود نتائج */
+  jsonld(items);
+
   if(!items.length){
-    feed.innerHTML=`<div class="empty">${IC.empty}لا توجد فيديوهات مطابقة لبحثك.<br>جرّب كلمات أخرى أو امسح خانة البحث.</div>`;
+    feed.innerHTML=`
+      <div class="empty">
+        ${IC.empty}
+        لا توجد فيديوهات مطابقة لبحثك.
+        <br>
+        جرّب كلمات أخرى أو امسح خانة البحث.
+      </div>
+    `;
+
     return;
   }
 
-  feed.innerHTML=items.map((v,i)=>{
-    const raw=String(v.id||'');
-    const id=esc(raw);
-    const title=esc(v.title||'فيديو من WEBTN');
-    const th=esc(v.thumbnail||(raw?'https://i.ytimg.com/vi/'+encodeURIComponent(raw)+'/hqdefault.jpg':''));
-    const yu='https://www.youtube.com/watch?v='+encodeURIComponent(raw);
-    const meta=esc(metaLine(v));
+  feed.innerHTML=items.map((video,index)=>{
+    const id=esc(video.id);
+    const title=esc(video.title);
+    const thumbnail=esc(video.thumbnail);
+    const youtubeUrl='https://www.youtube.com/watch?v='+encodeURIComponent(video.id);
+    const meta=esc(metaLine(video));
 
     return `
-      <article class="reel" data-video-id="${id}" data-title="${title}" itemscope itemtype="https://schema.org/VideoObject">
+      <article
+        class="reel"
+        data-video-id="${id}"
+        data-title="${title}"
+        itemscope
+        itemtype="https://schema.org/VideoObject"
+      >
+
         <div class="stage">
-          <img class="bg" src="${th}" alt="" aria-hidden="true" loading="lazy" decoding="async">
-          <img class="poster" src="${th}" alt="${title}" itemprop="thumbnailUrl" loading="${i<2?'eager':'lazy'}" decoding="async" ${i===0?'fetchpriority="high"':''}>
+
+          <img
+            class="bg"
+            src="${thumbnail}"
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            decoding="async"
+          >
+
+          <img
+            class="poster"
+            src="${thumbnail}"
+            alt=""
+            itemprop="thumbnailUrl"
+            loading="${index<2?'eager':'lazy'}"
+            decoding="async"
+            ${index===0?'fetchpriority="high"':''}
+          >
 
           <div class="info">
             <b>${title}</b>
             ${meta?`<span>${meta}</span>`:''}
           </div>
+
           <h2 class="sr" itemprop="name">${title}</h2>
 
-          <button class="play" type="button" aria-label="تشغيل الفيديو: ${title}">${IC.play}</button>
+          <button
+            class="play"
+            type="button"
+            aria-label="تشغيل الفيديو: ${title}"
+          >
+            ${IC.play}
+          </button>
 
           <div class="rail">
-            <button class="rb" type="button" data-act="share" aria-label="مشاركة الفيديو" title="مشاركة الفيديو">${IC.share}</button>
-            <button class="rb" type="button" data-act="copy" aria-label="نسخ رابط الفيديو" title="نسخ الرابط">${IC.link}</button>
-            <a class="rb" href="${yu}" target="_blank" rel="noopener" aria-label="مشاهدة على YouTube" title="مشاهدة على YouTube">${IC.yt}</a>
+
+            <button
+              class="rb"
+              type="button"
+              data-act="share"
+              aria-label="مشاركة الفيديو"
+              title="مشاركة الفيديو"
+            >
+              ${IC.share}
+            </button>
+
+            <button
+              class="rb"
+              type="button"
+              data-act="copy"
+              aria-label="نسخ رابط الفيديو"
+              title="نسخ الرابط"
+            >
+              ${IC.link}
+            </button>
+
+            <a
+              class="rb"
+              href="${youtubeUrl}"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="مشاهدة على YouTube"
+              title="مشاهدة على YouTube"
+            >
+              ${IC.yt}
+            </a>
+
           </div>
 
-          <div class="prog" aria-hidden="true"><i></i></div>
+          <div class="prog" aria-hidden="true">
+            <i></i>
+          </div>
+
         </div>
+
         <meta itemprop="embedUrl" content="https://www.youtube.com/embed/${id}">
-        <meta itemprop="uploadDate" content="${esc(v.publishedAt||'')}">
-        <meta itemprop="description" content="${esc((v.description||v.title||'').slice(0,200))}">
-      </article>`;
+        <meta itemprop="contentUrl" content="${youtubeUrl}">
+        <meta itemprop="inLanguage" content="ar">
+        ${video.publishedAt?`<meta itemprop="uploadDate" content="${esc(video.publishedAt)}">`:''}
+        <meta itemprop="description" content="${esc((video.description||video.title).slice(0,200))}">
+
+      </article>
+    `;
   }).join('');
 
   observe();
-  loadYT();
-  jsonld(items);
 
-  let h='';
-  try{h=decodeURIComponent((location.hash||'').slice(1))}catch(_){}
-  if(h){
-    const t=[...feed.querySelectorAll('.reel')].find(r=>r.dataset.videoId===h);
-    if(t)requestAnimationFrame(()=>{area.scrollTo({top:t.offsetTop,behavior:'auto'})});
+  /* لا نحمل API إذا لم توجد حاجة فعلية */
+  if(getVideoList().length){
+    loadYT();
   }
-}
 
-/* LOAD DATA */
-async function load(){
-  feed.innerHTML='<div class="sk" aria-hidden="true"></div>';
+  /* استعادة الفيديو المشار إليه في الرابط */
+  let hash='';
+
   try{
-    const r=await fetch(DATA_URL,{cache:'no-store'});
-    if(!r.ok)throw new Error('HTTP '+r.status);
-    const d=await r.json();
-    all=Array.isArray(d.videos)?d.videos:[];
-    const q=new URLSearchParams(location.search).get('q');
-    if(q){search.value=q;filter()}else{render(all)}
-  }catch(err){
-    console.error('WEBTN Videos:',err);
-    feed.innerHTML=`<div class="empty">تعذر تحميل الفيديوهات حالياً.<br>تحقق من اتصالك بالإنترنت ثم أعد المحاولة.<br><button class="retry" id="retry" type="button">إعادة المحاولة</button></div>`;
-    $('retry')?.addEventListener('click',load);
-    cnt.textContent='—';
+    hash=decodeURIComponent(location.hash.slice(1));
+  }catch(_){}
+
+  if(hash&&VIDEO_ID_PATTERN.test(hash)){
+    const target=getVideoList().find(reel=>
+      reel.dataset.videoId===hash
+    );
+
+    if(target){
+      requestAnimationFrame(()=>{
+        area.scrollTo({
+          top:target.offsetTop,
+          behavior:'auto'
+        });
+      });
+    }
   }
 }
 
-/* SEARCH */
-function filter(){
-  const q=search.value.trim().toLocaleLowerCase();
-  render(all.filter(v=>String(v.title||'').toLocaleLowerCase().includes(q)||String(v.description||'').toLocaleLowerCase().includes(q)));
-  area.scrollTop=0;
-}
-search.addEventListener('input',()=>{clearTimeout(st);st=setTimeout(filter,180)});
+/* =========================================================
+   LOAD DATA WITH TIMEOUT
+========================================================= */
 
-/* NAVIGATION (keyboard + buttons) */
-function go(dir){
-  const list=[...feed.querySelectorAll('.reel')];
-  const i=list.indexOf(card);
-  const n=list[i+dir];
-  if(n)n.scrollIntoView({behavior:'smooth',block:'start'});
-  return !!n;
+async function load(){
+  const currentLoad=++loadGeneration;
+
+  if(loadController){
+    loadController.abort();
+  }
+
+  loadController=new AbortController();
+
+  const controller=loadController;
+
+  feed.innerHTML='<div class="sk" aria-hidden="true"></div>';
+
+  try{
+    const timeout=setTimeout(()=>{
+      controller.abort();
+    },LOAD_TIMEOUT);
+
+    let response;
+
+    try{
+      response=await fetch(DATA_URL,{
+        cache:'no-store',
+        signal:controller.signal,
+        headers:{
+          'Accept':'application/json'
+        }
+      });
+    }finally{
+      clearTimeout(timeout);
+    }
+
+    if(currentLoad!==loadGeneration)return;
+
+    if(!response.ok){
+      throw new Error('HTTP '+response.status);
+    }
+
+    const data=await response.json();
+
+    if(currentLoad!==loadGeneration)return;
+
+    all=normalizeVideos(data);
+
+    const params=new URLSearchParams(location.search);
+    const query=params.get('q');
+
+    if(query){
+      search.value=query;
+      filter();
+    }else{
+      render(all);
+    }
+
+    if(!all.length){
+      say('لم يتم العثور على فيديوهات صالحة في مصدر البيانات.');
+    }
+
+  }catch(error){
+    if(currentLoad!==loadGeneration)return;
+
+    console.error('WEBTN Videos:',error);
+
+    const message=error.name==='AbortError'
+      ?'انتهت مهلة تحميل الفيديوهات.'
+      :'تعذر تحميل الفيديوهات حالياً.';
+
+    feed.innerHTML=`
+      <div class="empty">
+        ${IC.empty}
+        ${message}
+        <br>
+        تحقق من اتصالك بالإنترنت ثم أعد المحاولة.
+        <br>
+        <button class="retry" id="retry" type="button">
+          إعادة المحاولة
+        </button>
+      </div>
+    `;
+
+    cnt.textContent='—';
+
+    resetSide();
+
+    jsonld([]);
+
+    $('retry')?.addEventListener('click',load);
+  }
 }
+
+/* =========================================================
+   SEARCH
+========================================================= */
+
+function filter(){
+  const query=search.value.trim().toLocaleLowerCase();
+
+  const filtered=all.filter(video=>
+    video.title.toLocaleLowerCase().includes(query)||
+    video.description.toLocaleLowerCase().includes(query)
+  );
+
+  render(filtered);
+
+  area.scrollTo({
+    top:0,
+    behavior:'auto'
+  });
+}
+
+search.addEventListener('input',()=>{
+  clearTimeout(searchTimer);
+
+  searchTimer=setTimeout(filter,180);
+});
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+function go(direction){
+  const list=getVideoList();
+  const index=list.indexOf(card);
+
+  const nextIndex=index+direction;
+  const target=list[nextIndex];
+
+  if(target){
+    target.scrollIntoView({
+      behavior:'smooth',
+      block:'start'
+    });
+
+    return true;
+  }
+
+  return false;
+}
+
 prevBtn.addEventListener('click',()=>go(-1));
 nextBtn.addEventListener('click',()=>go(1));
 
-document.addEventListener('keydown',e=>{
-  if(e.target.matches('input,textarea')||e.ctrlKey||e.metaKey||e.altKey)return;
-  const k=e.key;
-  if(k==='m'||k==='M'||k==='ь'||k==='ئ'){toggleSound();return}
-  if(k!=='ArrowDown'&&k!=='ArrowUp')return;
-  if(go(k==='ArrowDown'?1:-1))e.preventDefault();
+document.addEventListener('keydown',event=>{
+  if(
+    event.target.matches('input,textarea,select')||
+    event.ctrlKey||
+    event.metaKey||
+    event.altKey
+  )return;
+
+  if(event.code==='KeyM'){
+    event.preventDefault();
+    toggleSound();
+    return;
+  }
+
+  if(event.key==='ArrowDown'){
+    if(go(1))event.preventDefault();
+    return;
+  }
+
+  if(event.key==='ArrowUp'){
+    if(go(-1))event.preventDefault();
+  }
 });
 
-/* PAGE VISIBILITY */
+/* =========================================================
+   PAGE VISIBILITY
+========================================================= */
+
 document.addEventListener('visibilitychange',()=>{
-  if(document.hidden&&ytReady&&yt&&pReady)yt.pauseVideo();
+  if(document.hidden){
+    pageWasHidden=true;
+
+    if(card){
+      pause(card);
+    }
+
+    return;
+  }
+
+  if(pageWasHidden){
+    pageWasHidden=false;
+
+    if(card&&isCurrentCard(card)){
+      const rect=card.getBoundingClientRect();
+      const areaRect=area.getBoundingClientRect();
+
+      const visibleHeight=Math.max(
+        0,
+        Math.min(rect.bottom,areaRect.bottom)-
+        Math.max(rect.top,areaRect.top)
+      );
+
+      const ratio=rect.height>0?visibleHeight/rect.height:0;
+
+      if(ratio>=0.68){
+        play(card);
+      }
+    }
+  }
 });
 
-/* START */
+/* =========================================================
+   INITIALIZE
+========================================================= */
+
 load();
+
 </script>
 </body>
 </html>
