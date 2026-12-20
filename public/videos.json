@@ -5,7 +5,7 @@
     "handle": "@forumwebtn",
     "url": "https://www.youtube.com/@forumwebtn"
   },
-  "fetchedAt": "2026-12-20T12:56:47.881Z",
+  "fetchedAt": "2026-12-20T18:54:50.048Z",
   "videoCount": 16,
   "videos": [
     {
@@ -85,7 +85,7 @@
       "publishedAt": "2026-12-05T23:25:31Z",
       "thumbnail": "https://i.ytimg.com/vi/-n1J7a5sqOE/maxresdefault.jpg",
       "duration": "PT15S",
-      "viewCount": 1,
+      "viewCount": 3,
       "url": "https://www.youtube.com/watch?v=-n1J7a5sqOE"
     },
     {
@@ -95,7 +95,7 @@
       "publishedAt": "2026-12-05T23:23:32Z",
       "thumbnail": "https://i.ytimg.com/vi/UTHmFI_PXsw/maxresdefault.jpg",
       "duration": "PT12S",
-      "viewCount": 0,
+      "viewCount": 1,
       "url": "https://www.youtube.com/watch?v=UTHmFI_PXsw"
     },
     {
