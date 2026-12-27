@@ -1,0 +1,35 @@
+name: Validate WEBTN Videos
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check generator syntax
+        run: node --check scripts/fetch-youtube.mjs
+
+      - name: Validate public video feed
+        run: node -e "JSON.parse(require('node:fs').readFileSync('public/videos.json', 'utf8'))"
+
+      - name: Verify required project files
+        run: |
+          test -s index.html
+          test -s public/index.html
+          test -s scripts/fetch-youtube.mjs
+          test -s public/videos.json
