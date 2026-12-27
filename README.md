@@ -1,5 +1,7 @@
 # WEBTN Videos
 
+![CI](https://github.com/webtn-dev/webtn-videos/actions/workflows/validate.yml/badge.svg?branch=main)
+
 منصة فيديوهات ويب تونس، بواجهة عربية متجاوبة ومشغل عمودي، تعرض محتوى قناة WEBTN على YouTube.
 
 **WEBTN Videos** is a lightweight, responsive Arabic video browser for the official WEBTN YouTube channel.
